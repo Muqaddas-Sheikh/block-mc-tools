@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Enchantment Calculator - Best Enchantments</title>
+<meta name="description" content="Free Minecraft enchantment calculator. Pick an item to see every enchantment it can take, max levels, treasure-only enchantments, conflicts and an XP level cost estimate.">
+<style>
+:root{--bg:#0a0f0a;--panel:#121a12;--panel2:#182218;--green:#7CFC00;--green2:#39d353;--text:#eef5ee;--muted:#a9bda9;--border:#263826}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--border);background:#0d140d;position:sticky;top:0;z-index:10}
+.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:16px;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800;color:var(--text)}.logo span{color:var(--green)}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}.nav nav a{color:var(--muted);font-weight:600}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}
+.hero{text-align:center;padding:26px 0 8px}
+h1{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.15}
+.hero p{color:var(--muted);max-width:720px;margin:14px auto 0}
+.tool{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;margin:26px 0;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:720px){.controls{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--green)}
+input[type=number]{width:90px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:1rem}
+input[type=text],input[type=search],select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:1rem}
+.row{display:flex;align-items:center;gap:12px}
+button{background:var(--green);color:#061206;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:1rem}
+button:hover{background:var(--green2)}
+button.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.table-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:700px;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#0d140d;color:var(--green)}
+td{color:var(--muted)}td:first-child{color:var(--text);font-weight:700}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:800;border:1px solid var(--border);background:var(--panel2);color:var(--muted)}
+.badge.treasure{color:#ffd54d}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:720px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--green)}
+.stat span{color:var(--muted);font-size:.9rem}
+.note{color:var(--muted);font-size:.92rem;margin-top:12px}
+section{margin:42px 0}
+h2{font-size:1.55rem;margin-bottom:12px;color:var(--text)}
+h2 span{color:var(--green)}
+p,li{color:var(--muted)}ul,ol{padding-left:22px;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px}
+.card h3{margin-bottom:8px;color:var(--green)}
+.faq details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:10px}
+footer{border-top:1px solid var(--border);background:#0d140d;padding:28px 20px;text-align:center;color:var(--muted)}
+footer nav{display:flex;justify-content:center;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.small{font-size:.88rem;max-width:760px;margin:auto}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much XP does enchanting cost in Minecraft?","acceptedAnswer":{"@type":"Answer","text":"At an enchanting table, the three choices cost 1, 2 or 3 XP levels plus the same number of lapis lazuli, but you must already have up to 30 levels for the strongest option to appear. Combining books on an anvil costs extra levels and grows with every previous anvil use."}},
+{"@type":"Question","name":"What are treasure enchantments?","acceptedAnswer":{"@type":"Answer","text":"Treasure enchantments cannot come from an enchanting table. Mending, Frost Walker, Soul Speed and Swift Sneak are found in loot chests, fishing, trading with villagers or exploring structures like ancient cities and bastions."}},
+{"@type":"Question","name":"Which enchantments conflict with each other?","acceptedAnswer":{"@type":"Answer","text":"Common conflicts are Fortune with Silk Touch, Infinity with Mending on a bow, Depth Strider with Frost Walker on boots, Loyalty and Channeling with Riptide on a trident, and the different Protection types with each other on armor."}},
+{"@type":"Question","name":"What is the best enchantment for a pickaxe?","acceptedAnswer":{"@type":"Answer","text":"Efficiency V, Unbreaking III and Mending form the core of every good pickaxe. Then choose Fortune III for more ore drops or Silk Touch for picking up blocks like ore and glass as they are. Make one of each if you can."}},
+{"@type":"Question","name":"Can an enchanted book hold any enchantment?","acceptedAnswer":{"@type":"Answer","text":"Yes. An enchanted book can store any single enchantment, including treasure enchantments, and you apply it to a matching item on an anvil. That is how Mending and other treasure enchantments reach your gear."}}
+]}
+</script>
+<link rel="canonical" href="https://blockmctools.com/minecraft-enchantment-calculator.html">
+<meta property="og:title" content="Minecraft Enchantment Calculator - Best Enchantments">
+<meta property="og:description" content="Free Minecraft enchantment calculator. Pick an item to see every enchantment it can take, max levels, treasure-only enchantments, conflicts and an XP level cost estimate.">
+<meta property="og:url" content="https://blockmctools.com/minecraft-enchantment-calculator.html">
+<meta property="og:image" content="https://blockmctools.com/img/logo.png">
+<link rel="icon" href="img/logo.png">
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="index.html"><img src="img/logo.png" alt="BlockMCTools logo" style="height:40px;vertical-align:middle"> Block<span>MCTools</span></a>
+<nav>
+<a href="index.html">Circle Generator</a>
+<a href="minecraft-sphere-generator.html">Sphere Generator</a>
+<a href="minecraft-dome-generator.html">Dome Generator</a>
+<a href="minecraft-pixel-art-generator.html">Pixel Art</a>
+<a href="minecraft-potion-chart.html">Potion Chart</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="hero">
+<h1>Minecraft Enchantment Calculator</h1>
+<p>This Minecraft enchantment calculator shows every enchantment an item can take, its maximum level, treasure-only enchantments and conflicts, plus a simple XP level cost estimate for your setup.</p>
+</div>
+
+<div class="tool" id="tool">
+<div class="controls">
+<div>
+<label for="itemSelect">Choose an item</label>
+<select id="itemSelect">
+<option value="sword">Sword</option>
+<option value="pickaxe" selected>Pickaxe</option>
+<option value="axe">Axe</option>
+<option value="bow">Bow</option>
+<option value="helmet">Helmet</option>
+<option value="chestplate">Chestplate</option>
+<option value="leggings">Leggings</option>
+<option value="boots">Boots</option>
+<option value="trident">Trident</option>
+<option value="fishingrod">Fishing Rod</option>
+<option value="book">Enchanted Book</option>
+</select>
+</div>
+<div>
+<label for="levelsRange">Total enchantment levels you plan to apply: <span id="levelsLabel">10</span></label>
+<input type="range" id="levelsRange" min="1" max="30" value="10">
+</div>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Enchantment</th><th>Max level</th><th>Treasure only?</th><th>Conflicts with</th><th>What it does</th></tr>
+</thead>
+<tbody id="enchBody"></tbody>
+</table>
+</div>
+<div class="stats">
+<div class="stat"><b id="enchCount">0</b><span>Enchantments for this item</span></div>
+<div class="stat"><b id="xpEstimate">0</b><span>Estimated anvil XP levels</span></div>
+<div class="stat"><b id="tableCost">3</b><span>Enchanting table top choice (levels + lapis)</span></div>
+</div>
+<p class="note" id="itemNote"></p>
+<p class="note">The XP figure is an estimate for applying enchanted books on an anvil. Real anvil costs also depend on how many times the item has already been worked on an anvil, and the game refuses jobs that would cost 40 or more levels in survival.</p>
+</div>
+
+<section>
+<h2>All <span>minecraft enchantments</span>, item by item</h2>
+<p>Every tool, weapon and armor piece in Minecraft has its own list of allowed minecraft enchantments. A pickaxe can take Efficiency and Fortune but never Sharpness, while boots are the only armor piece that can take Feather Falling. Pick an item in the calculator above and the table updates instantly with that item's enchantments, their maximum levels, and which ones clash with each other.</p>
+<p>Enchantments marked as treasure only never appear at an enchanting table. Mending, the most wanted of them all, repairs your gear with XP orbs, but you have to find it in loot, fish it up, or buy it from a librarian villager. Frost Walker, Soul Speed and Swift Sneak work the same way.</p>
+</section>
+
+<section>
+<h2><span>Best enchantments minecraft</span> players aim for</h2>
+<div class="cards">
+<div class="card"><h3>Sword</h3><p>Sharpness V, Looting III, Unbreaking III and Mending are the core. Add Fire Aspect II for cooked meat and extra damage, and Knockback II only if you like pushing mobs away. Sweeping Edge III helps against groups on Java Edition.</p></div>
+<div class="card"><h3>Pickaxe</h3><p>Efficiency V, Unbreaking III and Mending, plus Fortune III for ores. Keep a second pickaxe with Silk Touch instead of Fortune for glass, ice and ore blocks. The two can never share one pickaxe.</p></div>
+<div class="card"><h3>Bow</h3><p>Power V, Punch II, Flame and Unbreaking III. Then choose: Infinity so one arrow lasts forever, or Mending so the bow repairs itself. Infinity and Mending conflict, so most players pick Infinity.</p></div>
+<div class="card"><h3>Armor</h3><p>Protection IV on every piece, Unbreaking III and Mending. Helmet adds Respiration III and Aqua Affinity, boots add Feather Falling IV and Depth Strider III, and leggings can take Swift Sneak III from ancient cities.</p></div>
+<div class="card"><h3>Trident</h3><p>Impaling V, Unbreaking III and Mending, then Loyalty III so it flies back to you, with Channeling for lightning in thunderstorms. Or go Riptide III instead and launch yourself through rain and water.</p></div>
+<div class="card"><h3>Fishing Rod</h3><p>Luck of the Sea III for better treasure, Lure III for faster bites, plus Unbreaking III and Mending. This is also one of the best ways to fish up Mending books for the rest of your gear.</p></div>
+</div>
+</section>
+
+<section>
+<h2>How to use this <span>minecraft enchant calculator</span></h2>
+<ol>
+<li>Choose your item from the dropdown. The table lists every enchantment it can take.</li>
+<li>Check the conflicts column before you commit, so you do not waste a book on an enchantment that will be refused.</li>
+<li>Look for the treasure badge: those enchantments need loot, fishing or villager trading, not an enchanting table.</li>
+<li>Drag the slider to the total enchantment levels you plan to apply, for example Efficiency V (5) + Fortune III (3) + Unbreaking III (3) + Mending (1) is 12.</li>
+<li>Read the estimated anvil cost, and remember the enchanting table itself only ever charges 1 to 3 levels plus lapis, though its best option needs you to already hold 30 levels.</li>
+</ol>
+<p>A practical tip: combine enchanted books with each other first, then apply one big book to the item. Fewer anvil jobs on the item itself keeps its prior-work penalty low and avoids the "too expensive" wall.</p>
+</section>
+
+<section>
+<h2>More free Minecraft tools</h2>
+<p>Planning a bigger project? Try our other free tools:</p>
+<ul>
+<li><a href="index.html">Minecraft Circle Generator</a> — flat circles and ovals for towers, fountains and arenas.</li>
+<li><a href="minecraft-sphere-generator.html">Minecraft Sphere Generator</a> — layer-by-layer sphere guides with block counts.</li>
+<li><a href="minecraft-dome-generator.html">Minecraft Dome Generator</a> — half-spheres for roofs and observatories.</li>
+<li><a href="minecraft-pixel-art-generator.html">Minecraft Pixel Art Generator</a> — turn pictures into block art.</li>
+<li><a href="minecraft-potion-chart.html">Minecraft Potion Chart</a> — every potion recipe in one place.</li>
+<li><a href="minecraft-color-codes.html">Minecraft Color Codes</a> — every color and formatting code with a live preview.</li>
+</ul>
+</section>
+
+<section class="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>How much XP does enchanting cost in Minecraft?</summary><p>At an enchanting table, the three choices cost 1, 2 or 3 XP levels plus the same number of lapis lazuli, but you must already have up to 30 levels for the strongest option to appear. Combining books on an anvil costs extra levels and grows with every previous anvil use.</p></details>
+<details><summary>What are treasure enchantments?</summary><p>Treasure enchantments cannot come from an enchanting table. Mending, Frost Walker, Soul Speed and Swift Sneak are found in loot chests, fishing, trading with villagers or exploring structures like ancient cities and bastions.</p></details>
+<details><summary>Which enchantments conflict with each other?</summary><p>Common conflicts are Fortune with Silk Touch, Infinity with Mending on a bow, Depth Strider with Frost Walker on boots, Loyalty and Channeling with Riptide on a trident, and the different Protection types with each other on armor.</p></details>
+<details><summary>What is the best enchantment for a pickaxe?</summary><p>Efficiency V, Unbreaking III and Mending form the core of every good pickaxe. Then choose Fortune III for more ore drops or Silk Touch for picking up blocks like ore and glass as they are. Make one of each if you can.</p></details>
+<details><summary>Can an enchanted book hold any enchantment?</summary><p>Yes. An enchanted book can store any single enchantment, including treasure enchantments, and you apply it to a matching item on an anvil. That is how Mending and other treasure enchantments reach your gear.</p></details>
+</section>
+</main>
+<footer>
+<nav>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</nav>
+<p class="small">BlockMCTools is a fan-made tool site. It is not affiliated with Mojang Studios or Microsoft, and it is not an official Minecraft product. Minecraft is a trademark of Mojang Studios.</p>
+</footer>
+<script>
+(function () {
+  function e(name, max, treasure, conflicts, desc) {
+    return {name: name, max: max, treasure: treasure, conflicts: conflicts, desc: desc};
+  }
+  var protection = [
+    e('Protection', 'IV', false, 'Fire / Blast / Projectile Protection', 'Reduces almost all damage.'),
+    e('Fire Protection', 'IV', false, 'Protection / Blast / Projectile Protection', 'Reduces fire and lava damage and burn time.'),
+    e('Blast Protection', 'IV', false, 'Protection / Fire / Projectile Protection', 'Reduces explosion damage and knockback.'),
+    e('Projectile Protection', 'IV', false, 'Protection / Fire / Blast Protection', 'Reduces damage from arrows and other projectiles.')
+  ];
+  var armorCommon = protection.concat([
+    e('Thorns', 'III', false, '—', 'Attackers take damage when they hit you, at a durability cost.'),
+    e('Unbreaking', 'III', false, '—', 'Chance to not use durability, so gear lasts much longer.'),
+    e('Mending', 'I', true, '—', 'Repairs the item with XP orbs you collect.')
+  ]);
+  var damage = [
+    e('Sharpness', 'V', false, 'Smite, Bane of Arthropods', 'More melee damage against everything.'),
+    e('Smite', 'V', false, 'Sharpness, Bane of Arthropods', 'More melee damage against undead mobs.'),
+    e('Bane of Arthropods', 'V', false, 'Sharpness, Smite', 'More damage and slowness against spiders and similar mobs.')
+  ];
+
+  var items = {
+    sword: {label: 'Sword', note: 'Sweeping Edge is Java Edition only. Smite swords are a popular choice for wither skeleton farms.', list: damage.concat([
+      e('Knockback', 'II', false, '—', 'Knocks mobs further back when you hit them.'),
+      e('Fire Aspect', 'II', false, '—', 'Sets targets on fire; animals drop cooked meat.'),
+      e('Looting', 'III', false, '—', 'Mobs drop more loot and rarer items more often.'),
+      e('Sweeping Edge', 'III', false, '—', 'Stronger sweeping attacks (Java Edition).'),
+      e('Unbreaking', 'III', false, '—', 'Chance to not use durability.'),
+      e('Mending', 'I', true, '—', 'Repairs the sword with XP orbs.')
+    ])},
+    pickaxe: {label: 'Pickaxe', note: 'Fortune and Silk Touch can never share a pickaxe, so most players keep one of each.', list: [
+      e('Efficiency', 'V', false, '—', 'Mine blocks much faster.'),
+      e('Fortune', 'III', false, 'Silk Touch', 'More drops from ores, crops and similar blocks.'),
+      e('Silk Touch', 'I', false, 'Fortune', 'Blocks drop themselves, such as ore blocks and glass.'),
+      e('Unbreaking', 'III', false, '—', 'Chance to not use durability.'),
+      e('Mending', 'I', true, '—', 'Repairs the pickaxe with XP orbs.')
+    ]},
+    axe: {label: 'Axe', note: 'An axe can take both tool and damage enchantments, which makes it a strong backup weapon.', list: [
+      e('Efficiency', 'V', false, '—', 'Chop wood and mine faster.')
+    ].concat(damage).concat([
+      e('Fortune', 'III', false, 'Silk Touch', 'More drops from leaves, crops and similar blocks.'),
+      e('Silk Touch', 'I', false, 'Fortune', 'Blocks drop themselves.'),
+      e('Unbreaking', 'III', false, '—', 'Chance to not use durability.'),
+      e('Mending', 'I', true, '—', 'Repairs the axe with XP orbs.')
+    ])},
+    bow: {label: 'Bow', note: 'Infinity and Mending conflict. Most players choose Infinity and repair the bow with a second bow or books.', list: [
+      e('Power', 'V', false, '—', 'Arrows deal more damage.'),
+      e('Punch', 'II', false, '—', 'Arrows knock mobs back further.'),
+      e('Flame', 'I', false, '—', 'Arrows set targets on fire.'),
+      e('Infinity', 'I', false, 'Mending', 'Shooting does not consume normal arrows (you still need one).'),
+      e('Unbreaking', 'III', false, '—', 'Chance to not use durability.'),
+      e('Mending', 'I', true, 'Infinity', 'Repairs the bow with XP orbs.')
+    ]},
+    helmet: {label: 'Helmet', note: 'Respiration and Aqua Affinity only go on helmets, which makes a good helmet essential for ocean monuments.', list: armorCommon.concat([
+      e('Respiration', 'III', false, '—', 'Breathe underwater for longer and see better underwater.'),
+      e('Aqua Affinity', 'I', false, '—', 'Mine underwater at normal speed.')
+    ])},
+    chestplate: {label: 'Chestplate', note: 'The chestplate has no unique enchantments, so Protection IV, Unbreaking III and Mending are the standard set.', list: armorCommon},
+    leggings: {label: 'Leggings', note: 'Swift Sneak is found in ancient city loot and lets you sneak at close to walking speed.', list: armorCommon.concat([
+      e('Swift Sneak', 'III', true, '—', 'Sneak much faster, great for ancient cities.')
+    ])},
+    boots: {label: 'Boots', note: 'Depth Strider and Frost Walker conflict. Depth Strider is the everyday choice; Frost Walker is for crossing oceans.', list: armorCommon.concat([
+      e('Feather Falling', 'IV', false, '—', 'Take much less fall damage.'),
+      e('Depth Strider', 'III', false, 'Frost Walker', 'Move faster underwater.'),
+      e('Frost Walker', 'II', true, 'Depth Strider', 'Water freezes into ice under your feet as you walk.'),
+      e('Soul Speed', 'III', true, '—', 'Run faster on soul sand and soul soil, found in bastions.')
+    ])},
+    trident: {label: 'Trident', note: 'Pick a path: Loyalty plus Channeling for a throwing trident, or Riptide for launching yourself in rain and water.', list: [
+      e('Impaling', 'V', false, '—', 'More damage against aquatic mobs (in water on Java Edition).'),
+      e('Loyalty', 'III', false, 'Riptide', 'The thrown trident returns to you, faster at higher levels.'),
+      e('Channeling', 'I', false, 'Riptide', 'A thrown trident calls lightning in a thunderstorm.'),
+      e('Riptide', 'III', false, 'Loyalty, Channeling', 'Launches you with the trident in water or rain.'),
+      e('Unbreaking', 'III', false, '—', 'Chance to not use durability.'),
+      e('Mending', 'I', true, '—', 'Repairs the trident with XP orbs.')
+    ]},
+    fishingrod: {label: 'Fishing Rod', note: 'A maxed fishing rod is one of the best early sources of enchanted books, including Mending.', list: [
+      e('Luck of the Sea', 'III', false, '—', 'Better treasure and fewer junk catches.'),
+      e('Lure', 'III', false, '—', 'Fish bite sooner.'),
+      e('Unbreaking', 'III', false, '—', 'Chance to not use durability.'),
+      e('Mending', 'I', true, '—', 'Repairs the rod with XP orbs.')
+    ]},
+    book: {label: 'Enchanted Book', note: 'A book can store any single enchantment, including treasure enchantments, and applies it to a matching item on an anvil.', list: []}
+  };
+
+  // Book: union of every enchantment above, de-duplicated by name.
+  var seen = {};
+  Object.keys(items).forEach(function (key) {
+    if (key === 'book') return;
+    items[key].list.forEach(function (ench) {
+      if (!seen[ench.name]) {
+        seen[ench.name] = true;
+        items.book.list.push(ench);
+      }
+    });
+  });
+  items.book.list.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+
+  var itemSelect = document.getElementById('itemSelect');
+  var levelsRange = document.getElementById('levelsRange');
+  var levelsLabel = document.getElementById('levelsLabel');
+  var body = document.getElementById('enchBody');
+  var enchCount = document.getElementById('enchCount');
+  var xpEstimate = document.getElementById('xpEstimate');
+  var itemNote = document.getElementById('itemNote');
+
+  function render() {
+    var item = items[itemSelect.value];
+    body.innerHTML = '';
+    item.list.forEach(function (ench) {
+      var tr = document.createElement('tr');
+      var nameTd = document.createElement('td');
+      nameTd.textContent = ench.name;
+      tr.appendChild(nameTd);
+      var maxTd = document.createElement('td');
+      maxTd.textContent = ench.max;
+      tr.appendChild(maxTd);
+      var treasureTd = document.createElement('td');
+      if (ench.treasure) {
+        var badge = document.createElement('span');
+        badge.className = 'badge treasure';
+        badge.textContent = 'Treasure only';
+        treasureTd.appendChild(badge);
+      } else {
+        treasureTd.textContent = 'No';
+      }
+      tr.appendChild(treasureTd);
+      var conflictTd = document.createElement('td');
+      conflictTd.textContent = ench.conflicts;
+      tr.appendChild(conflictTd);
+      var descTd = document.createElement('td');
+      descTd.textContent = ench.desc;
+      tr.appendChild(descTd);
+      body.appendChild(tr);
+    });
+    enchCount.textContent = item.list.length;
+    itemNote.textContent = item.label + ': ' + item.note;
+
+    var levels = parseInt(levelsRange.value, 10);
+    levelsLabel.textContent = levels;
+    // Rough anvil estimate: each applied enchantment level costs about
+    // one XP level from a book, plus a small base cost per job.
+    xpEstimate.textContent = levels + Math.ceil(levels / 5);
+  }
+
+  itemSelect.addEventListener('change', render);
+  levelsRange.addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>

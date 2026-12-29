@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Gradient Generator - Block Colour Gradients</title>
+<meta name="description" content="Free Minecraft gradient generator. Blend two colours into a smooth gradient, match each step to the nearest block, and copy the hex codes or block list.">
+<style>
+:root{--bg:#0a0f0a;--panel:#121a12;--panel2:#182218;--green:#7CFC00;--green2:#39d353;--text:#eef5ee;--muted:#a9bda9;--border:#263826}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--border);background:#0d140d;position:sticky;top:0;z-index:10}
+.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:16px;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800;color:var(--text)}.logo span{color:var(--green)}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}.nav nav a{color:var(--muted);font-weight:600}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}
+.hero{text-align:center;padding:26px 0 8px}
+h1{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.15}
+.hero p{color:var(--muted);max-width:720px;margin:14px auto 0}
+.tool{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;margin:26px 0;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:720px){.controls{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin-bottom:8px}
+select,input[type=text],input[type=number]{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:1rem}
+input[type=range]{width:100%;accent-color:var(--green)}
+input[type=color]{width:100%;height:48px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:4px;cursor:pointer}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{background:var(--green);color:#061206;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:1rem}
+button:hover{background:var(--green2)}
+button.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.presets{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.strip{display:flex;margin:22px 0 6px;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.strip div{flex:1;height:90px}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+@media(max-width:720px){.lists{grid-template-columns:1fr}}
+.listbox{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:16px}
+.listbox h3{color:var(--green);margin-bottom:10px}
+.listbox ol{padding-left:22px}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--border);vertical-align:-2px;margin-right:8px}
+.text-preview{font-size:1.8rem;font-weight:800;text-align:center;margin-top:18px;word-break:break-word}
+.copied{color:var(--green);font-weight:700}
+section{margin:42px 0}
+h2{font-size:1.55rem;margin-bottom:12px;color:var(--text)}
+h2 span{color:var(--green)}
+p,li{color:var(--muted)}ul,ol{padding-left:22px;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px}
+.card h3{margin-bottom:8px;color:var(--green)}
+.faq details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:10px}
+footer{border-top:1px solid var(--border);background:#0d140d;padding:28px 20px;text-align:center;color:var(--muted)}
+footer nav{display:flex;justify-content:center;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.small{font-size:.88rem;max-width:760px;margin:auto}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I use this Minecraft gradient generator?","acceptedAnswer":{"@type":"Answer","text":"Pick a start colour and an end colour, then choose how many steps the gradient should have. The strip, hex codes and nearest block for every step update at once."}},
+{"@type":"Question","name":"How are the block matches chosen?","acceptedAnswer":{"@type":"Answer","text":"Each gradient step is compared with a built-in palette of common block colours, and the closest match by colour distance is shown. It is an approximation, so check the block in your world lighting too."}},
+{"@type":"Question","name":"How many steps should my gradient have?","acceptedAnswer":{"@type":"Answer","text":"For a wall or tower, use about one step per block of height. Short gradients of 5 to 9 steps suit small builds, while 16 to 24 steps make tall builds look smooth."}},
+{"@type":"Question","name":"Can I copy the gradient for signs or text?","acceptedAnswer":{"@type":"Answer","text":"Yes. The copy buttons give you the full hex code list or the block name list, and the preview line shows how your own words look in the gradient colours."}},
+{"@type":"Question","name":"Which blocks work best for gradients?","acceptedAnswer":{"@type":"Answer","text":"Concrete and terracotta give the widest colour range. Wool is handy in survival, and mixing concrete powder with concrete adds extra shades between steps."}}
+]}
+</script>
+<link rel="canonical" href="https://blockmctools.com/minecraft-gradient-generator.html">
+<meta property="og:title" content="Minecraft Gradient Generator - Block Colour Gradients">
+<meta property="og:description" content="Free Minecraft gradient generator. Blend two colours into a smooth gradient, match each step to the nearest block, and copy the hex codes or block list.">
+<meta property="og:url" content="https://blockmctools.com/minecraft-gradient-generator.html">
+<meta property="og:image" content="https://blockmctools.com/img/logo.png">
+<link rel="icon" href="img/logo.png">
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="index.html"><img src="img/logo.png" alt="BlockMCTools logo" style="height:40px;vertical-align:middle"> Block<span>MCTools</span></a>
+<nav>
+<a href="index.html">Circle Generator</a>
+<a href="minecraft-sphere-generator.html">Sphere Generator</a>
+<a href="minecraft-dome-generator.html">Dome Generator</a>
+<a href="minecraft-pixel-art-generator.html">Pixel Art</a>
+<a href="minecraft-potion-chart.html">Potion Chart</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="hero">
+<h1>Minecraft Gradient Generator</h1>
+<p>Blend any two colours with this Minecraft gradient generator and get a smooth strip of steps, each matched to the nearest block you can actually place in your world.</p>
+</div>
+
+<div class="tool" id="tool">
+<div class="controls">
+<div>
+<label for="colorA">Start colour</label>
+<input type="color" id="colorA" value="#1e3a8a">
+</div>
+<div>
+<label for="colorB">End colour</label>
+<input type="color" id="colorB" value="#7CFC00">
+</div>
+<div>
+<label for="stepsRange">Steps: <span id="stepsLabel">9</span></label>
+<input type="range" id="stepsRange" min="3" max="24" value="9">
+</div>
+</div>
+
+<div class="presets" aria-label="Gradient presets">
+<button class="ghost preset" type="button" data-a="#0b1e5b" data-b="#5fe8dd">Ocean</button>
+<button class="ghost preset" type="button" data-a="#7a1e00" data-b="#ffd23d">Sunset</button>
+<button class="ghost preset" type="button" data-a="#123d16" data-b="#b7f26d">Forest</button>
+<button class="ghost preset" type="button" data-a="#2b0a4a" data-b="#ff7ad9">Candy</button>
+<button class="ghost preset" type="button" data-a="#1a1a1a" data-b="#f2f2f2">Stone to Snow</button>
+</div>
+
+<div class="strip" id="strip" aria-label="Gradient strip"></div>
+
+<div>
+<label for="sampleText" style="margin-top:16px">Preview text</label>
+<input type="text" id="sampleText" value="My Gradient Build" maxlength="60">
+<div class="text-preview" id="textPreview"></div>
+</div>
+
+<div class="lists">
+<div class="listbox">
+<h3>Hex codes</h3>
+<ol id="hexList"></ol>
+<button type="button" id="copyHex">Copy hex list</button>
+</div>
+<div class="listbox">
+<h3>Nearest blocks</h3>
+<ol id="blockList"></ol>
+<button type="button" id="copyBlocks">Copy block list</button>
+</div>
+</div>
+<p class="copied" id="copyMsg" aria-live="polite" style="margin-top:12px"></p>
+</div>
+
+<section>
+<h2>Using a <span>minecraft block gradient generator</span> for builds</h2>
+<p>A minecraft block gradient generator saves you from guessing which blocks sit between two colours. Pick the colour at the bottom of your tower and the colour at the top, set the steps to match the height, and build one row of each block in order.</p>
+<p>Gradients make flat walls look rich and three-dimensional. They work on castle towers, hot air balloons, rainbow bridges, pixel art skies and the sides of big storage halls. If two neighbouring steps match to the same block, drop the step count a little or spread the colours further apart.</p>
+<ul>
+<li><strong>One step per row:</strong> match steps to build height for the smoothest result.</li>
+<li><strong>Repeat rows:</strong> on very tall builds, use each block for two or three rows.</li>
+<li><strong>Check in daylight:</strong> block colours shift at night and under shaders.</li>
+</ul>
+</section>
+
+<section>
+<h2>Colourful words with a <span>minecraft gradient text generator</span></h2>
+<p>The same colours can dress up words. Type your base name or server name into the preview box above and watch each letter take the next colour in the gradient, the way a minecraft gradient text generator would colour a sign or a title.</p>
+<p>Copy the hex list when you need the exact colours for a sign plugin, a banner design or a thumbnail. Short words look best with fewer steps, while long names can use the full range for a rainbow sweep.</p>
+<div class="cards">
+<div class="card"><h3>Towers and castles</h3><p>Dark stone at the base fading to light walls makes tall builds feel even taller.</p></div>
+<div class="card"><h3>Pixel art skies</h3><p>Sunset gradients behind pixel art give the whole picture depth.</p></div>
+<div class="card"><h3>Balloons and sails</h3><p>Bright fades on curved shapes catch the eye from far away.</p></div>
+<div class="card"><h3>Base signs</h3><p>Gradient letters turn a plain name board into a landmark.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Minecraft gradients for walls, roofs and skies</h2>
+<p>A smooth gradient minecraft builders love usually starts with two colours that already sit well together, like deep blue fading into pale cyan or warm orange into soft yellow. Pick your start and end colours above, then let the tool work out every step in between.</p>
+<p>That gives you a ready-made minecraft color gradient with the nearest matching block for each step, so you can gather materials before you place a single block. Try fewer steps for small builds and more steps when a tall wall or roof needs a softer fade.</p>
+</section>
+
+<section>
+<h2>More free Minecraft tools</h2>
+<p>Planning a bigger project? Try our other free tools:</p>
+<ul>
+<li><a href="index.html">Minecraft Circle Generator</a> — flat circles and ovals for towers, fountains and arenas.</li>
+<li><a href="minecraft-sphere-generator.html">Minecraft Sphere Generator</a> — round spheres, layer by layer.</li>
+<li><a href="minecraft-dome-generator.html">Minecraft Dome Generator</a> — half-spheres for roofs and observatories.</li>
+<li><a href="minecraft-pixel-art-generator.html">Minecraft Pixel Art Generator</a> — turn pictures into block art.</li>
+<li><a href="minecraft-potion-chart.html">Minecraft Potion Chart</a> — every potion recipe in one place.</li>
+<li><a href="minecraft-armor-trim-generator.html">Minecraft Armor Trim Generator</a> — preview trim patterns and materials.</li>
+<li><a href="minecraft-nether-portal-calculator.html">Minecraft Nether Portal Calculator</a> — link portals between worlds.</li>
+</ul>
+</section>
+
+<section class="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>How do I use this Minecraft gradient generator?</summary><p>Pick a start colour and an end colour, then choose how many steps the gradient should have. The strip, hex codes and nearest block for every step update at once.</p></details>
+<details><summary>How are the block matches chosen?</summary><p>Each gradient step is compared with a built-in palette of common block colours, and the closest match by colour distance is shown. It is an approximation, so check the block in your world lighting too.</p></details>
+<details><summary>How many steps should my gradient have?</summary><p>For a wall or tower, use about one step per block of height. Short gradients of 5 to 9 steps suit small builds, while 16 to 24 steps make tall builds look smooth.</p></details>
+<details><summary>Can I copy the gradient for signs or text?</summary><p>Yes. The copy buttons give you the full hex code list or the block name list, and the preview line shows how your own words look in the gradient colours.</p></details>
+<details><summary>Which blocks work best for gradients?</summary><p>Concrete and terracotta give the widest colour range. Wool is handy in survival, and mixing concrete powder with concrete adds extra shades between steps.</p></details>
+</section>
+</main>
+<footer>
+<nav>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</nav>
+<p class="small">BlockMCTools is a fan-made tool site. It is not affiliated with Mojang Studios or Microsoft, and it is not an official Minecraft product. Minecraft is a trademark of Mojang Studios.</p>
+</footer>
+<script>
+(function () {
+  // Approximate average colours of common blocks, for nearest-match lookup.
+  var palette = [
+    ['White Concrete', '#cfd5d6'], ['Light Gray Concrete', '#7d7d73'], ['Gray Concrete', '#373a3e'],
+    ['Black Concrete', '#080a0f'], ['Brown Concrete', '#603c20'], ['Red Concrete', '#8e2121'],
+    ['Orange Concrete', '#e06101'], ['Yellow Concrete', '#f0af15'], ['Lime Concrete', '#5ea818'],
+    ['Green Concrete', '#495b24'], ['Cyan Concrete', '#157788'], ['Light Blue Concrete', '#2489c7'],
+    ['Blue Concrete', '#2c2e8f'], ['Purple Concrete', '#64209c'], ['Magenta Concrete', '#a9309f'],
+    ['Pink Concrete', '#d6658f'], ['White Terracotta', '#d1b1a1'], ['Orange Terracotta', '#a15325'],
+    ['Yellow Terracotta', '#ba8523'], ['Lime Terracotta', '#677535'], ['Green Terracotta', '#4a522a'],
+    ['Cyan Terracotta', '#575c5c'], ['Blue Terracotta', '#4a3b5b'], ['Purple Terracotta', '#764656'],
+    ['Red Terracotta', '#8f3d2e'], ['Brown Terracotta', '#4d3323'], ['Black Terracotta', '#251610'],
+    ['Stone', '#7a7a7a'], ['Cobblestone', '#6f6f6f'], ['Sand', '#dbcf9e'], ['Sandstone', '#d8cfa9'],
+    ['Dirt', '#866043'], ['Oak Planks', '#a3824f'], ['Spruce Planks', '#6b4a2b'], ['Birch Planks', '#c8b88a'],
+    ['Snow Block', '#f2fbfb'], ['Ice', '#a5c8f0'], ['Packed Ice', '#8fb8e8'], ['Prismarine', '#63a89b'],
+    ['Netherrack', '#6e2727'], ['Nether Bricks', '#2e151a'], ['End Stone', '#dfe6a8'],
+    ['Glowstone', '#f2c14e'], ['Gold Block', '#f5d13d'], ['Diamond Block', '#5fe8dd'],
+    ['Emerald Block', '#2fd65f'], ['Lapis Block', '#2b4fd8'], ['Redstone Block', '#c81e14'],
+    ['Amethyst Block', '#8a63c9'], ['Copper Block', '#c46a4a'], ['Moss Block', '#5a7d2a'],
+    ['Obsidian', '#150d21'], ['Quartz Block', '#ece6da'], ['Clay', '#9aa4b1'], ['Gravel', '#857e7e']
+  ].map(function (entry) {
+    return { name: entry[0], hex: entry[1], rgb: hexToRgb(entry[1]) };
+  });
+
+  var colorA = document.getElementById('colorA');
+  var colorB = document.getElementById('colorB');
+  var stepsRange = document.getElementById('stepsRange');
+  var stepsLabel = document.getElementById('stepsLabel');
+  var strip = document.getElementById('strip');
+  var hexList = document.getElementById('hexList');
+  var blockList = document.getElementById('blockList');
+  var sampleText = document.getElementById('sampleText');
+  var textPreview = document.getElementById('textPreview');
+  var copyMsg = document.getElementById('copyMsg');
+  var currentHex = [];
+  var currentBlocks = [];
+
+  function hexToRgb(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+  }
+  function rgbToHex(c) {
+    function part(v) { var s = Math.round(v).toString(16); return s.length === 1 ? '0' + s : s; }
+    return '#' + part(c.r) + part(c.g) + part(c.b);
+  }
+  function nearestBlock(rgb) {
+    var best = palette[0], bestDist = Infinity;
+    palette.forEach(function (block) {
+      var dr = rgb.r - block.rgb.r, dg = rgb.g - block.rgb.g, db = rgb.b - block.rgb.b;
+      var dist = dr * dr + dg * dg + db * db;
+      if (dist < bestDist) { bestDist = dist; best = block; }
+    });
+    return best;
+  }
+
+  function draw() {
+    var a = hexToRgb(colorA.value);
+    var b = hexToRgb(colorB.value);
+    var steps = parseInt(stepsRange.value, 10);
+    stepsLabel.textContent = steps;
+    strip.innerHTML = ''; hexList.innerHTML = ''; blockList.innerHTML = '';
+    currentHex = []; currentBlocks = [];
+    var stepColors = [];
+    for (var i = 0; i < steps; i++) {
+      var t = steps === 1 ? 0 : i / (steps - 1);
+      var rgb = { r: a.r + (b.r - a.r) * t, g: a.g + (b.g - a.g) * t, b: a.b + (b.b - a.b) * t };
+      var hex = rgbToHex(rgb);
+      var block = nearestBlock(rgb);
+      stepColors.push(hex);
+      currentHex.push(hex.toUpperCase());
+      currentBlocks.push(block.name);
+      var cell = document.createElement('div');
+      cell.style.background = hex;
+      cell.title = hex.toUpperCase() + ' - ' + block.name;
+      strip.appendChild(cell);
+      var li1 = document.createElement('li');
+      li1.innerHTML = '<span class="swatch" style="background:' + hex + '"></span>' + hex.toUpperCase();
+      hexList.appendChild(li1);
+      var li2 = document.createElement('li');
+      li2.innerHTML = '<span class="swatch" style="background:' + block.hex + '"></span>' + block.name;
+      blockList.appendChild(li2);
+    }
+    // Gradient text preview: one colour per character.
+    var text = sampleText.value || ' ';
+    textPreview.innerHTML = '';
+    for (var j = 0; j < text.length; j++) {
+      var span = document.createElement('span');
+      var idx = text.length === 1 ? 0 : Math.round(j / (text.length - 1) * (stepColors.length - 1));
+      span.style.color = stepColors[idx];
+      span.textContent = text[j];
+      textPreview.appendChild(span);
+    }
+  }
+
+  function copyText(text, label) {
+    function done() { copyMsg.textContent = label + ' copied to clipboard.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { copyMsg.textContent = text; });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { copyMsg.textContent = text; }
+      document.body.removeChild(ta);
+    }
+  }
+
+  colorA.addEventListener('input', draw);
+  colorB.addEventListener('input', draw);
+  stepsRange.addEventListener('input', draw);
+  sampleText.addEventListener('input', draw);
+  document.querySelectorAll('.preset').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      colorA.value = btn.getAttribute('data-a');
+      colorB.value = btn.getAttribute('data-b');
+      draw();
+    });
+  });
+  document.getElementById('copyHex').addEventListener('click', function () {
+    copyText(currentHex.join('\n'), 'Hex list');
+  });
+  document.getElementById('copyBlocks').addEventListener('click', function () {
+    copyText(currentBlocks.join('\n'), 'Block list');
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Text Generator - Colored Text &amp; Font Maker</title>
+<meta name="description" content="Free Minecraft text generator. Type your text, pick from all 16 Minecraft colors, add bold, italic or underline, preview it live and copy the § and &amp; formatting codes.">
+<style>
+:root{--bg:#0a0f0a;--panel:#121a12;--panel2:#182218;--green:#7CFC00;--green2:#39d353;--text:#eef5ee;--muted:#a9bda9;--border:#263826}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--border);background:#0d140d;position:sticky;top:0;z-index:10}
+.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:16px;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800;color:var(--text)}.logo span{color:var(--green)}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}.nav nav a{color:var(--muted);font-weight:600}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}
+.hero{text-align:center;padding:26px 0 8px}
+h1{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.15}
+.hero p{color:var(--muted);max-width:720px;margin:14px auto 0}
+.tool{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;margin:26px 0;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+label{font-weight:700;display:block;margin-bottom:8px}
+input[type=text]{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:1.05rem}
+button{background:var(--green);color:#061206;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:1rem}
+button:hover{background:var(--green2)}
+button.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+button.ghost.active{background:var(--green);color:#061206;border-color:var(--green)}
+.swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin:6px 0 4px}
+@media(max-width:720px){.swatches{grid-template-columns:repeat(4,1fr)}}
+.swatch{height:44px;border-radius:10px;border:2px solid var(--border);cursor:pointer;padding:0;font-size:.8rem;font-weight:800}
+.swatch.selected{border-color:#fff;outline:2px solid var(--green)}
+.color-name{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.toggles{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.preview{background:#0d140d;border:1px solid var(--border);border-radius:14px;padding:26px 18px;text-align:center;margin:20px 0 6px;min-height:96px;display:flex;align-items:center;justify-content:center}
+.preview span{font-family:"Courier New",ui-monospace,monospace;font-size:clamp(1.4rem,4vw,2.2rem);letter-spacing:1px;word-break:break-word;text-shadow:3px 3px 0 rgba(0,0,0,.55)}
+.output{margin-top:16px;background:#0d140d;border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.output code{display:block;font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;color:var(--green);word-break:break-all;margin-bottom:12px}
+.copied{color:var(--green);font-weight:700;margin-left:10px}
+section{margin:42px 0}
+h2{font-size:1.55rem;margin-bottom:12px;color:var(--text)}
+h2 span{color:var(--green)}
+p,li{color:var(--muted)}ul,ol{padding-left:22px;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px}
+.card h3{margin-bottom:8px;color:var(--green)}
+.faq details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:10px}
+footer{border-top:1px solid var(--border);background:#0d140d;padding:28px 20px;text-align:center;color:var(--muted)}
+footer nav{display:flex;justify-content:center;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.small{font-size:.88rem;max-width:760px;margin:auto}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I use this Minecraft text generator?","acceptedAnswer":{"@type":"Answer","text":"Type your text, pick one of the 16 Minecraft colors, and switch on bold, italic or underline if you want them. The preview updates live, then copy the § code version or the & code version for your server, sign or book."}},
+{"@type":"Question","name":"What is the difference between § codes and & codes?","acceptedAnswer":{"@type":"Answer","text":"They do the same job. The § symbol is Minecraft's built-in formatting character used in books, signs and server files, while & codes are the shortcut most server plugins accept in chat and config files and convert for you."}},
+{"@type":"Question","name":"How do I make colored text on a Minecraft sign?","acceptedAnswer":{"@type":"Answer","text":"In Java Edition you can dye sign text with dye items, and glow ink sacs make it glow. On servers with formatting plugins, paste the & code version of your text when you write the sign."}},
+{"@type":"Question","name":"Can I use this as a Minecraft title generator?","acceptedAnswer":{"@type":"Answer","text":"Yes. Style your title text here, copy the codes, and use them in a /title command or your server's title and welcome messages so the big on-screen text shows in your chosen color and style."}},
+{"@type":"Question","name":"Is this Minecraft font generator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The generator is completely free, works in your browser, and needs no download or account."}}
+]}
+</script>
+<link rel="canonical" href="https://blockmctools.com/minecraft-text-generator.html">
+<meta property="og:title" content="Minecraft Text Generator - Colored Text &amp; Font Maker">
+<meta property="og:description" content="Free Minecraft text generator. Type your text, pick from all 16 Minecraft colors, add bold, italic or underline, preview it live and copy the § and &amp; formatting codes.">
+<meta property="og:url" content="https://blockmctools.com/minecraft-text-generator.html">
+<meta property="og:image" content="https://blockmctools.com/img/logo.png">
+<link rel="icon" href="img/logo.png">
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="index.html"><img src="img/logo.png" alt="BlockMCTools logo" style="height:40px;vertical-align:middle"> Block<span>MCTools</span></a>
+<nav>
+<a href="index.html">Circle Generator</a>
+<a href="minecraft-sphere-generator.html">Sphere Generator</a>
+<a href="minecraft-dome-generator.html">Dome Generator</a>
+<a href="minecraft-pixel-art-generator.html">Pixel Art</a>
+<a href="minecraft-potion-chart.html">Potion Chart</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="hero">
+<h1>Minecraft Text Generator</h1>
+<p>Make coloured, styled text with this free Minecraft text generator. Type your words, pick from all 16 game colours, add bold, italic or underline, and copy the ready-made formatting codes for signs, books, chat and servers.</p>
+</div>
+
+<div class="tool" id="tool">
+<label for="textInput">Your text</label>
+<input type="text" id="textInput" value="Welcome to my server!" maxlength="80">
+
+<label style="margin-top:18px">Text colour</label>
+<div class="swatches" id="swatches"></div>
+<p class="color-name" id="colorName"></p>
+
+<label>Style</label>
+<div class="toggles">
+<button class="ghost" id="toggleBold" type="button"><strong>Bold</strong></button>
+<button class="ghost" id="toggleItalic" type="button"><em>Italic</em></button>
+<button class="ghost" id="toggleUnderline" type="button"><u>Underline</u></button>
+<button class="ghost" id="toggleStrike" type="button"><s>Strikethrough</s></button>
+</div>
+
+<div class="preview"><span id="previewText">Welcome to my server!</span></div>
+
+<div class="output">
+<label>With § codes (signs, books, server files)</label>
+<code id="sectionOutput"></code>
+<button id="copySection" type="button">Copy § version</button><span class="copied" id="copyMsg1"></span>
+</div>
+<div class="output">
+<label>With &amp; codes (server plugins and chat)</label>
+<code id="ampOutput"></code>
+<button id="copyAmp" type="button">Copy &amp; version</button><span class="copied" id="copyMsg2"></span>
+</div>
+</div>
+
+<section>
+<h2>Minecraft font generator: all 16 colours and styles</h2>
+<p>Minecraft has 16 built-in text colours, from dark red and gold to aqua and light purple, and each one has a short code like <code>§a</code> for green or <code>§6</code> for gold. This minecraft font generator puts every colour on one row of swatches so you can see the real in-game shade before you use it, instead of guessing from a code list.</p>
+<p>On top of colour you can stack four styles: bold (<code>§l</code>), italic (<code>§o</code>), underline (<code>§n</code>) and strikethrough (<code>§m</code>). The preview shows your text in a chunky, shadowed style close to how it looks in game, so a shop sign or welcome message is easy to judge before you paste it anywhere.</p>
+</section>
+
+<section>
+<h2>Minecraft text maker for signs, books and chat</h2>
+<p>As a minecraft text maker, the tool gives you two copies of every result. The § version is the game's own formatting character, used in written books, item names, and server files like the MOTD that players see in the server list. The &amp; version is the shortcut most server plugins understand, so <code>&amp;a</code> in a chat message or config file becomes green text for your players.</p>
+<ul>
+<li><strong>Server MOTD:</strong> use the § version in your server.properties file.</li>
+<li><strong>Chat and nicknames:</strong> use the &amp; version if your server plugin supports colour codes.</li>
+<li><strong>Books and item names:</strong> paste the § version where the game accepts it.</li>
+<li><strong>Signs:</strong> dye items colour sign text in Java Edition; plugins usually accept the &amp; version.</li>
+</ul>
+</section>
+
+<section>
+<h2>Minecraft title generator and logo-style text</h2>
+<p>Big on-screen titles use the same colours and styles, so this page doubles as a minecraft title generator: style your words here, copy the codes, and drop them into a <code>/title</code> command or your server's welcome title so players see a bold, coloured message when they join or enter a new area.</p>
+<p>It also works as a simple minecraft logo generator for text logos: a short server or channel name in gold bold or aqua bold, copied into your MOTD, a hologram, or a Discord announcement, reads like a logo even without an image. For a picture logo you would still need an image editor, but for in-game text this is the fastest way to get a clean, styled name.</p>
+<div class="cards">
+<div class="card"><h3>Welcome titles</h3><p>Gold bold for the server name, green for the "have fun" line underneath.</p></div>
+<div class="card"><h3>Shop signs</h3><p>Dark green bold prices stand out against oak and spruce sign boards.</p></div>
+<div class="card"><h3>Warnings</h3><p>Red bold is the classic choice for "do not enter" and trap warnings.</p></div>
+<div class="card"><h3>Team names</h3><p>Give each minigame team its own colour so chat stays easy to read.</p></div>
+</div>
+</section>
+
+<section>
+<h2>More free Minecraft tools</h2>
+<p>Planning a bigger project? Try our other free tools:</p>
+<ul>
+<li><a href="index.html">Minecraft Circle Generator</a> — flat circles and ovals for towers, fountains and arenas.</li>
+<li><a href="minecraft-sphere-generator.html">Minecraft Sphere Generator</a> — layer-by-layer sphere guides with block counts.</li>
+<li><a href="minecraft-dome-generator.html">Minecraft Dome Generator</a> — half-spheres for roofs and observatories.</li>
+<li><a href="minecraft-pixel-art-generator.html">Minecraft Pixel Art Generator</a> — turn pictures into block art.</li>
+<li><a href="minecraft-potion-chart.html">Minecraft Potion Chart</a> — every potion recipe in one place.</li>
+<li><a href="minecraft-command-generator.html">Minecraft Command Generator</a> — build /give, /tp and other commands.</li>
+<li><a href="minecraft-name-generator.html">Minecraft Name Generator</a> — username ideas for your next account.</li>
+</ul>
+</section>
+
+<section class="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>How do I use this Minecraft text generator?</summary><p>Type your text, pick one of the 16 Minecraft colors, and switch on bold, italic or underline if you want them. The preview updates live, then copy the § code version or the &amp; code version for your server, sign or book.</p></details>
+<details><summary>What is the difference between § codes and &amp; codes?</summary><p>They do the same job. The § symbol is Minecraft's built-in formatting character used in books, signs and server files, while &amp; codes are the shortcut most server plugins accept in chat and config files and convert for you.</p></details>
+<details><summary>How do I make colored text on a Minecraft sign?</summary><p>In Java Edition you can dye sign text with dye items, and glow ink sacs make it glow. On servers with formatting plugins, paste the &amp; code version of your text when you write the sign.</p></details>
+<details><summary>Can I use this as a Minecraft title generator?</summary><p>Yes. Style your title text here, copy the codes, and use them in a /title command or your server's title and welcome messages so the big on-screen text shows in your chosen color and style.</p></details>
+<details><summary>Is this Minecraft font generator free?</summary><p>Yes. The generator is completely free, works in your browser, and needs no download or account.</p></details>
+</section>
+</main>
+<footer>
+<nav>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</nav>
+<p class="small">BlockMCTools is a fan-made tool site. It is not affiliated with Mojang Studios or Microsoft, and it is not an official Minecraft product. Minecraft is a trademark of Mojang Studios.</p>
+</footer>
+<script>
+(function () {
+  var COLORS = [
+    ['0','Black','#000000'],['1','Dark Blue','#0000AA'],['2','Dark Green','#00AA00'],['3','Dark Aqua','#00AAAA'],
+    ['4','Dark Red','#AA0000'],['5','Dark Purple','#AA00AA'],['6','Gold','#FFAA00'],['7','Gray','#AAAAAA'],
+    ['8','Dark Gray','#555555'],['9','Blue','#5555FF'],['a','Green','#55FF55'],['b','Aqua','#55FFFF'],
+    ['c','Red','#FF5555'],['d','Light Purple','#FF55FF'],['e','Yellow','#FFFF55'],['f','White','#FFFFFF']
+  ];
+  var state = { color: COLORS[10], bold: false, italic: false, underline: false, strike: false };
+
+  var input = document.getElementById('textInput');
+  var swatchesEl = document.getElementById('swatches');
+  var colorNameEl = document.getElementById('colorName');
+  var preview = document.getElementById('previewText');
+  var sectionOut = document.getElementById('sectionOutput');
+  var ampOut = document.getElementById('ampOutput');
+
+  COLORS.forEach(function (c) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'swatch' + (c === state.color ? ' selected' : '');
+    btn.style.background = c[2];
+    btn.style.color = (c[0] === '0' || c[0] === '1' || c[0] === '8') ? '#ffffff' : '#111111';
+    btn.textContent = '§' + c[0];
+    btn.title = c[1];
+    btn.setAttribute('aria-label', c[1]);
+    btn.addEventListener('click', function () {
+      state.color = c;
+      swatchesEl.querySelectorAll('.swatch').forEach(function (s) { s.classList.remove('selected'); });
+      btn.classList.add('selected');
+      update();
+    });
+    swatchesEl.appendChild(btn);
+  });
+
+  function bindToggle(id, key) {
+    var btn = document.getElementById(id);
+    btn.addEventListener('click', function () {
+      state[key] = !state[key];
+      btn.classList.toggle('active', state[key]);
+      update();
+    });
+  }
+  bindToggle('toggleBold', 'bold');
+  bindToggle('toggleItalic', 'italic');
+  bindToggle('toggleUnderline', 'underline');
+  bindToggle('toggleStrike', 'strike');
+
+  function codes(prefix) {
+    var out = prefix + state.color[0];
+    if (state.bold) out += prefix + 'l';
+    if (state.italic) out += prefix + 'o';
+    if (state.underline) out += prefix + 'n';
+    if (state.strike) out += prefix + 'm';
+    return out;
+  }
+
+  function update() {
+    var text = input.value || 'Your text';
+    colorNameEl.textContent = 'Selected: ' + state.color[1] + ' (§' + state.color[0] + ' / &' + state.color[0] + ')';
+    preview.textContent = text;
+    preview.style.color = state.color[2];
+    preview.style.fontWeight = state.bold ? '800' : '400';
+    preview.style.fontStyle = state.italic ? 'italic' : 'normal';
+    var deco = [];
+    if (state.underline) deco.push('underline');
+    if (state.strike) deco.push('line-through');
+    preview.style.textDecoration = deco.join(' ') || 'none';
+    sectionOut.textContent = codes('§') + text + '§r';
+    ampOut.textContent = codes('&') + text + '&r';
+    document.getElementById('copyMsg1').textContent = '';
+    document.getElementById('copyMsg2').textContent = '';
+  }
+
+  function copyText(text, msgEl) {
+    function done() { msgEl.textContent = 'Copied!'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { msgEl.textContent = 'Copy it manually from the box above.'; }
+      document.body.removeChild(ta);
+    }
+  }
+
+  input.addEventListener('input', update);
+  document.getElementById('copySection').addEventListener('click', function () {
+    copyText(sectionOut.textContent, document.getElementById('copyMsg1'));
+  });
+  document.getElementById('copyAmp').addEventListener('click', function () {
+    copyText(ampOut.textContent, document.getElementById('copyMsg2'));
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

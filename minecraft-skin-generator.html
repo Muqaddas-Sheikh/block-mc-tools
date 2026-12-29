@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Skin Generator - Free Minecraft Skin Maker</title>
+<meta name="description" content="Free Minecraft skin generator. Create an original random character skin, preview it instantly, customize the colors, and download the 64x64 PNG skin file.">
+<style>
+:root{--bg:#0a0f0a;--panel:#121a12;--panel2:#182218;--green:#7CFC00;--green2:#39d353;--text:#eef5ee;--muted:#a9bda9;--border:#263826}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--border);background:#0d140d;position:sticky;top:0;z-index:10}
+.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:16px;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800;color:var(--text)}.logo span{color:var(--green)}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}.nav nav a{color:var(--muted);font-weight:600}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}
+.hero{text-align:center;padding:26px 0 8px}
+h1{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.15}
+.hero p{color:var(--muted);max-width:720px;margin:14px auto 0}
+.tool{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;margin:26px 0;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:720px){.controls{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin-bottom:8px}
+select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:1rem}
+input[type=color]{width:100%;height:44px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:4px;cursor:pointer}
+.color-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+@media(max-width:720px){.color-grid{grid-template-columns:repeat(2,1fr)}}
+button{background:var(--green);color:#061206;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:1rem}
+button:hover{background:var(--green2)}
+button.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.canvas-wrap{text-align:center;margin:22px 0 6px;background:#0d140d;border:1px solid var(--border);border-radius:14px;padding:18px}
+canvas{max-width:100%;height:auto;image-rendering:pixelated}
+.preview-row{display:flex;justify-content:center;align-items:flex-end;gap:36px;flex-wrap:wrap}
+.preview-row figure{text-align:center}
+.preview-row figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
+#layoutCanvas{width:192px;height:192px;background:repeating-conic-gradient(#1a261a 0% 25%,#121a12 0% 50%) 0 0/24px 24px;border:1px solid var(--border)}
+.actions{display:flex;justify-content:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+section{margin:42px 0}
+h2{font-size:1.55rem;margin-bottom:12px;color:var(--text)}
+h2 span{color:var(--green)}
+p,li{color:var(--muted)}ul,ol{padding-left:22px;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px}
+.card h3{margin-bottom:8px;color:var(--green)}
+.faq details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:10px}
+footer{border-top:1px solid var(--border);background:#0d140d;padding:28px 20px;text-align:center;color:var(--muted)}
+footer nav{display:flex;justify-content:center;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.small{font-size:.88rem;max-width:760px;margin:auto}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I use this Minecraft skin generator?","acceptedAnswer":{"@type":"Answer","text":"Pick a style preset, press Generate new skin until you like the design, adjust any colors you want, then press Download 64x64 PNG to save the skin file."}},
+{"@type":"Question","name":"Is this minecraft skin maker free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The skin maker is completely free, runs in your browser, and needs no account or sign-up."}},
+{"@type":"Question","name":"What size is the downloaded skin file?","acceptedAnswer":{"@type":"Answer","text":"The download is a standard 64x64 pixel PNG skin layout, the size used by modern Minecraft Java Edition skins."}},
+{"@type":"Question","name":"Are the generated skins original?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every design is created from random original colors, hair styles and clothing patterns. No existing character skins are copied."}},
+{"@type":"Question","name":"How do I use my new skin in Minecraft?","acceptedAnswer":{"@type":"Answer","text":"Download the PNG, then upload it in the Minecraft Launcher under Skins, or on your Minecraft profile page, and select it as your active skin."}}
+]}
+</script>
+<link rel="canonical" href="https://blockmctools.com/minecraft-skin-generator.html">
+<meta property="og:title" content="Minecraft Skin Generator - Free Minecraft Skin Maker">
+<meta property="og:description" content="Free Minecraft skin generator. Create an original random character skin, preview it instantly, customize the colors, and download the 64x64 PNG skin file.">
+<meta property="og:url" content="https://blockmctools.com/minecraft-skin-generator.html">
+<meta property="og:image" content="https://blockmctools.com/img/logo.png">
+<link rel="icon" href="img/logo.png">
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="index.html"><img src="img/logo.png" alt="BlockMCTools logo" style="height:40px;vertical-align:middle"> Block<span>MCTools</span></a>
+<nav>
+<a href="index.html">Circle Generator</a>
+<a href="minecraft-sphere-generator.html">Sphere Generator</a>
+<a href="minecraft-dome-generator.html">Dome Generator</a>
+<a href="minecraft-pixel-art-generator.html">Pixel Art</a>
+<a href="minecraft-potion-chart.html">Potion Chart</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="hero">
+<h1>Minecraft Skin Generator</h1>
+<p>This free Minecraft Skin Generator creates a brand-new, original character skin for you in one click. Pick a style, shuffle the colors until the design feels like yours, then download the ready-to-use 64x64 PNG file.</p>
+</div>
+
+<div class="tool" id="tool">
+<div class="controls">
+<div>
+<label for="presetSelect">Style preset</label>
+<select id="presetSelect">
+<option value="random">Random mix</option>
+<option value="adventurer">Adventurer</option>
+<option value="casual">Casual hoodie</option>
+<option value="knight">Knight colors</option>
+<option value="farmer">Farmer</option>
+<option value="sporty">Sporty</option>
+</select>
+</div>
+<div>
+<label for="hairSelect">Hair style</label>
+<select id="hairSelect">
+<option value="random">Random hair</option>
+<option value="short">Short hair</option>
+<option value="long">Long hair</option>
+<option value="mohawk">Mohawk</option>
+<option value="cap">Cap</option>
+<option value="bald">No hair</option>
+</select>
+</div>
+</div>
+
+<div class="color-grid">
+<div><label for="skinColor">Skin tone</label><input type="color" id="skinColor" value="#c68863"></div>
+<div><label for="hairColor">Hair / cap</label><input type="color" id="hairColor" value="#3b2416"></div>
+<div><label for="shirtColor">Shirt</label><input type="color" id="shirtColor" value="#2e8b57"></div>
+<div><label for="pantsColor">Pants</label><input type="color" id="pantsColor" value="#2f3e6e"></div>
+<div><label for="shoesColor">Shoes</label><input type="color" id="shoesColor" value="#222222"></div>
+</div>
+
+<div class="canvas-wrap">
+<div class="preview-row">
+<figure>
+<canvas id="previewCanvas" width="256" height="512" aria-label="Front preview of your generated character skin"></canvas>
+<figcaption>Front preview</figcaption>
+</figure>
+<figure>
+<canvas id="layoutCanvas" width="64" height="64" aria-label="64 by 64 skin layout"></canvas>
+<figcaption>64x64 skin layout (download)</figcaption>
+</figure>
+</div>
+</div>
+
+<div class="actions">
+<button id="generateBtn" type="button">Generate new skin</button>
+<button class="ghost" id="downloadBtn" type="button">Download 64x64 PNG</button>
+</div>
+</div>
+
+<section>
+<h2>How to use this <span>minecraft skin maker</span></h2>
+<ol>
+<li>Choose a style preset, or leave it on Random mix for a surprise design.</li>
+<li>Press <strong>Generate new skin</strong> as many times as you like. Every click mixes a new skin tone, hair style, shirt, pants and shoes.</li>
+<li>Fine-tune any color with the color pickers. The preview and the 64x64 layout update instantly.</li>
+<li>Press <strong>Download 64x64 PNG</strong> to save your skin file.</li>
+<li>Upload the PNG in the Minecraft Launcher under Skins, or on your Minecraft profile page.</li>
+</ol>
+<p>Some players search for an ai minecraft skin generator, but this tool takes a simpler route: it combines original colors, hair styles and clothing patterns right in your browser, so your design is created instantly and nothing is uploaded anywhere.</p>
+</section>
+
+<section>
+<h2>What makes a good Minecraft skin?</h2>
+<p>A good skin reads clearly from a distance. Strong contrast between the shirt and pants, a hair color that stands out from the skin tone, and one accent color for shoes or a stripe all help your character stay recognizable in a busy server or a group screenshot.</p>
+<ul>
+<li><strong>Keep it original:</strong> a unique color mix means nobody else on the server looks exactly like you.</li>
+<li><strong>Mind the contrast:</strong> dark hair on a dark shirt can blur together, so pair dark with light.</li>
+<li><strong>Match your build style:</strong> earthy tones suit survival and farming, bright colors suit mini-games and events.</li>
+<li><strong>Try several shuffles:</strong> small changes to hair or shoes often turn a good skin into a great one.</li>
+</ul>
+</section>
+
+<section>
+<h2>Skin style ideas to try</h2>
+<div class="cards">
+<div class="card"><h3>Adventurer</h3><p>Earthy greens and browns with sturdy boots — a classic look for exploring caves, jungles and new biomes.</p></div>
+<div class="card"><h3>Casual hoodie</h3><p>Bright hoodie colors with jeans and sneakers. Friendly, modern, and easy to spot in a crowd.</p></div>
+<div class="card"><h3>Knight colors</h3><p>Steel greys with a bold accent color, like a tabard worn over armor — great for castle and kingdom servers.</p></div>
+<div class="card"><h3>Sporty</h3><p>Vivid shirt, shorts-style pants and bright shoes for mini-games, parkour maps and races.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Minecraft skins you can make your own</h2>
+<p>Good minecraft skins are easy to recognise from a distance: a clear hair colour, one strong clothing colour, and shoes that stand out from the ground. Shuffle a few designs above and save the one that feels like you.</p>
+<p>Unlike a full minecraft skin editor, where you paint every pixel by hand, this generator mixes original colours and patterns for you in one click. You can still fine-tune the colours afterwards before downloading the 64x64 PNG.</p>
+</section>
+
+<section>
+<h2>More free Minecraft tools</h2>
+<p>Planning a bigger project? Try our other free tools:</p>
+<ul>
+<li><a href="index.html">Minecraft Circle Generator</a> — flat circles and ovals for towers, fountains and arenas.</li>
+<li><a href="minecraft-sphere-generator.html">Minecraft Sphere Generator</a> — layer-by-layer guides for round builds.</li>
+<li><a href="minecraft-dome-generator.html">Minecraft Dome Generator</a> — half-spheres for roofs and observatories.</li>
+<li><a href="minecraft-pixel-art-generator.html">Minecraft Pixel Art Generator</a> — turn pictures into block art.</li>
+<li><a href="minecraft-potion-chart.html">Minecraft Potion Chart</a> — every potion recipe in one place.</li>
+</ul>
+</section>
+
+<section class="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>How do I use this Minecraft skin generator?</summary><p>Pick a style preset, press Generate new skin until you like the design, adjust any colors you want, then press Download 64x64 PNG to save the skin file.</p></details>
+<details><summary>Is this minecraft skin maker free?</summary><p>Yes. The skin maker is completely free, runs in your browser, and needs no account or sign-up.</p></details>
+<details><summary>What size is the downloaded skin file?</summary><p>The download is a standard 64x64 pixel PNG skin layout, the size used by modern Minecraft Java Edition skins.</p></details>
+<details><summary>Are the generated skins original?</summary><p>Yes. Every design is created from random original colors, hair styles and clothing patterns. No existing character skins are copied.</p></details>
+<details><summary>How do I use my new skin in Minecraft?</summary><p>Download the PNG, then upload it in the Minecraft Launcher under Skins, or on your Minecraft profile page, and select it as your active skin.</p></details>
+</section>
+</main>
+<footer>
+<nav>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</nav>
+<p class="small">BlockMCTools is a fan-made tool site. It is not affiliated with Mojang Studios or Microsoft, and it is not an official Minecraft product. Minecraft is a trademark of Mojang Studios.</p>
+</footer>
+<script>
+(function () {
+  var preview = document.getElementById('previewCanvas');
+  var pctx = preview.getContext('2d');
+  var layout = document.getElementById('layoutCanvas');
+  var lctx = layout.getContext('2d');
+  var presetSelect = document.getElementById('presetSelect');
+  var hairSelect = document.getElementById('hairSelect');
+  var inputs = {
+    skin: document.getElementById('skinColor'),
+    hair: document.getElementById('hairColor'),
+    shirt: document.getElementById('shirtColor'),
+    pants: document.getElementById('pantsColor'),
+    shoes: document.getElementById('shoesColor')
+  };
+
+  var SKIN_TONES = ['#f1c27d', '#e0ac69', '#c68863', '#a0663a', '#7c4a21', '#5c3836', '#ffdbac', '#8d5524'];
+  var HAIR_COLORS = ['#1a1a1a', '#3b2416', '#6b4423', '#a9743f', '#d9b36c', '#e8e3d5', '#b03a2e', '#7d3c98', '#2471a3', '#229954', '#e67e22', '#f1948a'];
+  var HAIR_STYLES = ['short', 'long', 'mohawk', 'cap', 'bald'];
+
+  var PRESETS = {
+    random: {
+      shirt: ['#2e8b57', '#2471a3', '#b03a2e', '#7d3c98', '#e67e22', '#f1c40f', '#16a085', '#2c3e50', '#e84393', '#00b8d4'],
+      pants: ['#2f3e6e', '#1c1c1c', '#5d4037', '#37474f', '#6d4c41', '#283593', '#4e342e', '#616a6b'],
+      shoes: ['#222222', '#ffffff', '#b03a2e', '#2471a3', '#f39c12', '#5d4037']
+    },
+    adventurer: {
+      shirt: ['#4a6741', '#6b7c3f', '#7a5c2e', '#3f5a36', '#8a6d3b'],
+      pants: ['#5d4037', '#4e342e', '#3e2723', '#6d4c41'],
+      shoes: ['#3e2723', '#222222', '#4e342e']
+    },
+    casual: {
+      shirt: ['#e84393', '#00b8d4', '#f39c12', '#9b59b6', '#e74c3c', '#1abc9c'],
+      pants: ['#2f3e6e', '#283593', '#37474f', '#1c1c1c'],
+      shoes: ['#ffffff', '#e74c3c', '#222222', '#f1c40f']
+    },
+    knight: {
+      shirt: ['#95a5a6', '#7f8c8d', '#bdc3c7', '#808b96'],
+      pants: ['#616a6b', '#515a5a', '#707b7c'],
+      shoes: ['#2c3e50', '#1c1c1c', '#515a5a']
+    },
+    farmer: {
+      shirt: ['#c0392b', '#d4ac0d', '#a04000', '#7d6608', '#935116'],
+      pants: ['#2e5a88', '#1a5276', '#2f3e6e'],
+      shoes: ['#5d4037', '#3e2723', '#222222']
+    },
+    sporty: {
+      shirt: ['#f1c40f', '#e74c3c', '#00e676', '#2979ff', '#ff6d00'],
+      pants: ['#1c1c1c', '#283593', '#b03a2e', '#117864'],
+      shoes: ['#ffffff', '#f1c40f', '#00e676', '#e74c3c']
+    }
+  };
+
+  var design = {
+    skin: '#c68863', hair: '#3b2416', shirt: '#2e8b57',
+    pants: '#2f3e6e', shoes: '#222222', hairStyle: 'short',
+    stripe: '#f1c40f', eye: '#2e4a62'
+  };
+
+  function pick(list) {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function shade(hex, factor) {
+    var n = parseInt(hex.slice(1), 16);
+    var r = Math.min(255, Math.round(((n >> 16) & 255) * factor));
+    var g = Math.min(255, Math.round(((n >> 8) & 255) * factor));
+    var b = Math.min(255, Math.round((n & 255) * factor));
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+
+  function syncInputs() {
+    inputs.skin.value = design.skin;
+    inputs.hair.value = design.hair;
+    inputs.shirt.value = design.shirt;
+    inputs.pants.value = design.pants;
+    inputs.shoes.value = design.shoes;
+  }
+
+  function generate() {
+    var preset = PRESETS[presetSelect.value] || PRESETS.random;
+    design.skin = pick(SKIN_TONES);
+    design.hair = pick(HAIR_COLORS);
+    design.shirt = pick(preset.shirt);
+    design.pants = pick(preset.pants);
+    design.shoes = pick(preset.shoes);
+    design.stripe = pick(HAIR_COLORS.concat(preset.shirt));
+    design.eye = pick(['#2e4a62', '#3b2f2f', '#1e5631', '#4a2c6d', '#111111']);
+    design.hairStyle = hairSelect.value === 'random' ? pick(HAIR_STYLES) : hairSelect.value;
+    syncInputs();
+    draw();
+  }
+
+  // ---- 64x64 skin layout ----
+  function rect(x, y, w, h, color) {
+    lctx.fillStyle = color;
+    lctx.fillRect(x, y, w, h);
+  }
+
+  function drawHead() {
+    var s = design.skin, h = design.hair;
+    // top, bottom, right, front, left, back
+    rect(8, 0, 8, 8, design.hairStyle === 'bald' ? s : h);
+    rect(16, 0, 8, 8, shade(s, 0.85));
+    rect(0, 8, 8, 8, shade(s, 0.92));
+    rect(8, 8, 8, 8, s);
+    rect(16, 8, 8, 8, shade(s, 0.92));
+    rect(24, 8, 8, 8, shade(s, 0.85));
+    // hair on front / sides / back
+    if (design.hairStyle === 'short' || design.hairStyle === 'long') {
+      rect(8, 8, 8, 2, h);
+      rect(0, 8, 8, 3, shade(h, 0.92));
+      rect(16, 8, 8, 3, shade(h, 0.92));
+      rect(24, 8, 8, design.hairStyle === 'long' ? 8 : 4, shade(h, 0.85));
+      if (design.hairStyle === 'long') {
+        rect(8, 10, 1, 6, h);
+        rect(15, 10, 1, 6, h);
+        rect(0, 11, 8, 5, shade(h, 0.92));
+        rect(16, 11, 8, 5, shade(h, 0.92));
+      }
+    } else if (design.hairStyle === 'mohawk') {
+      rect(11, 8, 2, 2, h);
+      rect(24, 8, 8, 2, shade(h, 0.85));
+      rect(11, 0, 2, 8, h);
+    } else if (design.hairStyle === 'cap') {
+      rect(8, 8, 8, 2, h);
+      rect(0, 8, 8, 2, shade(h, 0.92));
+      rect(16, 8, 8, 2, shade(h, 0.92));
+      rect(24, 8, 8, 2, shade(h, 0.85));
+      rect(40, 8, 8, 1, shade(h, 0.8)); // hat-layer front brim
+    }
+    // eyes (white + iris) and mouth on front face
+    rect(9, 12, 2, 1, '#ffffff');
+    rect(13, 12, 2, 1, '#ffffff');
+    rect(10, 12, 1, 1, design.eye);
+    rect(13, 12, 1, 1, design.eye);
+    rect(11, 14, 2, 1, shade(s, 0.65));
+  }
+
+  function drawTorso() {
+    var c = design.shirt;
+    rect(20, 16, 8, 4, shade(c, 1.05)); // top
+    rect(28, 16, 8, 4, shade(c, 0.8)); // bottom
+    rect(16, 20, 4, 12, shade(c, 0.92)); // right
+    rect(20, 20, 8, 12, c); // front
+    rect(28, 20, 4, 12, shade(c, 0.92)); // left
+    rect(32, 20, 8, 12, shade(c, 0.85)); // back
+    // chest stripe + belt rows on front and back
+    rect(20, 24, 8, 2, design.stripe);
+    rect(32, 24, 8, 2, shade(design.stripe, 0.85));
+    rect(20, 31, 8, 1, shade(design.pants, 0.8));
+    rect(32, 31, 8, 1, shade(design.pants, 0.7));
+  }
+
+  function drawArm(baseX, baseY) {
+    var sleeve = design.shirt, skin = design.skin;
+    rect(baseX + 4, baseY, 4, 4, shade(sleeve, 1.05));
+    rect(baseX + 8, baseY, 4, 4, shade(skin, 0.85));
+    // right, front, left, back (each 4 wide, 12 tall)
+    [0, 4, 8, 12].forEach(function (offset, i) {
+      var f = i === 1 ? 1 : (i === 3 ? 0.85 : 0.92);
+      rect(baseX + offset, baseY + 4, 4, 4, shade(sleeve, f)); // sleeve
+      rect(baseX + offset, baseY + 8, 4, 8, shade(skin, f)); // forearm + hand
+    });
+  }
+
+  function drawLeg(baseX, baseY) {
+    var pants = design.pants, shoes = design.shoes;
+    rect(baseX + 4, baseY, 4, 4, shade(pants, 1.05));
+    rect(baseX + 8, baseY, 4, 4, shade(shoes, 0.8));
+    [0, 4, 8, 12].forEach(function (offset, i) {
+      var f = i === 1 ? 1 : (i === 3 ? 0.85 : 0.92);
+      rect(baseX + offset, baseY + 4, 4, 9, shade(pants, f));
+      rect(baseX + offset, baseY + 13, 4, 3, shade(shoes, f));
+    });
+  }
+
+  function drawLayout() {
+    lctx.clearRect(0, 0, 64, 64);
+    drawHead();
+    drawTorso();
+    drawArm(40, 16); // right arm
+    drawLeg(0, 16); // right leg
+    drawLeg(16, 48); // left leg
+    drawArm(32, 48); // left arm
+  }
+
+  // ---- Front preview assembled from the layout's front faces ----
+  function drawPreview() {
+    var scale = 16; // preview pixels per skin pixel
+    pctx.clearRect(0, 0, preview.width, preview.height);
+    pctx.imageSmoothingEnabled = false;
+    // arms (4x12) at x=0 and x=12 units, head/torso/legs centred
+    pctx.drawImage(layout, 44, 20, 4, 12, 0, 8 * scale, 4 * scale, 12 * scale);
+    pctx.drawImage(layout, 36, 52, 4, 12, 12 * scale, 8 * scale, 4 * scale, 12 * scale);
+    // legs (4x12) side by side under torso
+    pctx.drawImage(layout, 4, 20, 4, 12, 4 * scale, 20 * scale, 4 * scale, 12 * scale);
+    pctx.drawImage(layout, 20, 52, 4, 12, 8 * scale, 20 * scale, 4 * scale, 12 * scale);
+    // torso (8x12) and head (8x8)
+    pctx.drawImage(layout, 20, 20, 8, 12, 4 * scale, 8 * scale, 8 * scale, 12 * scale);
+    pctx.drawImage(layout, 8, 8, 8, 8, 4 * scale, 0, 8 * scale, 8 * scale);
+    // cap brim overlay on preview
+    if (design.hairStyle === 'cap') {
+      pctx.fillStyle = shade(design.hair, 0.8);
+      pctx.fillRect(3.5 * scale, 2 * scale, 9 * scale, scale * 0.6);
+    }
+  }
+
+  function draw() {
+    drawLayout();
+    drawPreview();
+  }
+
+  Object.keys(inputs).forEach(function (key) {
+    inputs[key].addEventListener('input', function () {
+      design[key] = inputs[key].value;
+      draw();
+    });
+  });
+  hairSelect.addEventListener('change', function () {
+    if (hairSelect.value !== 'random') {
+      design.hairStyle = hairSelect.value;
+      draw();
+    }
+  });
+  document.getElementById('generateBtn').addEventListener('click', generate);
+  document.getElementById('downloadBtn').addEventListener('click', function () {
+    var link = document.createElement('a');
+    link.download = 'minecraft-skin.png';
+    link.href = layout.toDataURL('image/png');
+    link.click();
+  });
+
+  generate();
+})();
+</script>
+</body>
+</html>

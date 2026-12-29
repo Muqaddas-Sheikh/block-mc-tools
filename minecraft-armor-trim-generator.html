@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Armor Trim Generator - Preview Every Trim</title>
+<meta name="description" content="Free Minecraft armor trim generator. Pick an armor piece, trim pattern and material to preview the design and see where each smithing template is found.">
+<style>
+:root{--bg:#0a0f0a;--panel:#121a12;--panel2:#182218;--green:#7CFC00;--green2:#39d353;--text:#eef5ee;--muted:#a9bda9;--border:#263826}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--border);background:#0d140d;position:sticky;top:0;z-index:10}
+.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:16px;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800;color:var(--text)}.logo span{color:var(--green)}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}.nav nav a{color:var(--muted);font-weight:600}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}
+.hero{text-align:center;padding:26px 0 8px}
+h1{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.15}
+.hero p{color:var(--muted);max-width:720px;margin:14px auto 0}
+.tool{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;margin:26px 0;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:720px){.controls{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin-bottom:8px}
+select,input[type=text],input[type=number]{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:1rem}
+input[type=range]{width:100%;accent-color:var(--green)}
+input[type=color]{width:100%;height:48px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:4px;cursor:pointer}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{background:var(--green);color:#061206;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:1rem}
+button:hover{background:var(--green2)}
+button.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.canvas-wrap{text-align:center;margin:22px 0 6px;background:#0d140d;border:1px solid var(--border);border-radius:14px;padding:18px}
+canvas{max-width:100%;height:auto;image-rendering:pixelated}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:720px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.25rem;color:var(--green)}
+.stat span{color:var(--muted);font-size:.9rem}
+.summary{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:18px;color:var(--muted)}
+.summary strong{color:var(--text)}
+section{margin:42px 0}
+h2{font-size:1.55rem;margin-bottom:12px;color:var(--text)}
+h2 span{color:var(--green)}
+p,li{color:var(--muted)}ul,ol{padding-left:22px;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px}
+.card h3{margin-bottom:8px;color:var(--green)}
+.faq details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:10px}
+footer{border-top:1px solid var(--border);background:#0d140d;padding:28px 20px;text-align:center;color:var(--muted)}
+footer nav{display:flex;justify-content:center;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.small{font-size:.88rem;max-width:760px;margin:auto}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I use this Minecraft armor trim generator?","acceptedAnswer":{"@type":"Answer","text":"Choose an armor piece, a trim pattern and a trim material. The preview updates at once, and the summary below it tells you where that pattern template can be found in the world."}},
+{"@type":"Question","name":"Do armor trims make armor stronger?","acceptedAnswer":{"@type":"Answer","text":"No. Trims are decoration only. They change how armor looks, but they do not add protection, toughness or any other bonus."}},
+{"@type":"Question","name":"What do I need to apply a trim in game?","acceptedAnswer":{"@type":"Answer","text":"You need a smithing table, the armor piece, a smithing template for the pattern you want, and one ingot or gem of the material you want the trim made from."}},
+{"@type":"Question","name":"Can I mix different trims on one armor set?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each piece is trimmed on its own, so a helmet, chestplate, leggings and boots can all use different patterns and materials."}},
+{"@type":"Question","name":"Can I remove or change a trim later?","acceptedAnswer":{"@type":"Answer","text":"You can apply a new trim over an old one at a smithing table, which replaces the design. The old template and material are not given back."}}
+]}
+</script>
+<link rel="canonical" href="https://blockmctools.com/minecraft-armor-trim-generator.html">
+<meta property="og:title" content="Minecraft Armor Trim Generator - Preview Every Trim">
+<meta property="og:description" content="Free Minecraft armor trim generator. Pick an armor piece, trim pattern and material to preview the design and see where each smithing template is found.">
+<meta property="og:url" content="https://blockmctools.com/minecraft-armor-trim-generator.html">
+<meta property="og:image" content="https://blockmctools.com/img/logo.png">
+<link rel="icon" href="img/logo.png">
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="index.html"><img src="img/logo.png" alt="BlockMCTools logo" style="height:40px;vertical-align:middle"> Block<span>MCTools</span></a>
+<nav>
+<a href="index.html">Circle Generator</a>
+<a href="minecraft-sphere-generator.html">Sphere Generator</a>
+<a href="minecraft-dome-generator.html">Dome Generator</a>
+<a href="minecraft-pixel-art-generator.html">Pixel Art</a>
+<a href="minecraft-potion-chart.html">Potion Chart</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="hero">
+<h1>Minecraft Armor Trim Generator</h1>
+<p>Try every Minecraft armor trim generator combination before you spend a rare template. Pick a piece, a pattern and a material, and see the design on a simple preview straight away.</p>
+</div>
+
+<div class="tool" id="tool">
+<div class="controls">
+<div>
+<label for="pieceSelect">Armor piece</label>
+<select id="pieceSelect">
+<option value="helmet">Helmet</option>
+<option value="chestplate" selected>Chestplate</option>
+<option value="leggings">Leggings</option>
+<option value="boots">Boots</option>
+</select>
+</div>
+<div>
+<label for="patternSelect">Trim pattern</label>
+<select id="patternSelect"></select>
+</div>
+<div>
+<label for="materialSelect">Trim material</label>
+<select id="materialSelect"></select>
+</div>
+</div>
+
+<div class="canvas-wrap">
+<canvas id="trimCanvas" width="420" height="420" aria-label="Armor trim preview"></canvas>
+</div>
+
+<div class="summary" id="summary" aria-live="polite"></div>
+</div>
+
+<section>
+<h2>All about <span>minecraft armor trims</span></h2>
+<p>Armor trims are decorative designs you add to armor at a smithing table. Each design comes from a smithing template found while exploring, and the colour comes from the material you put in with it. That means one pattern can look completely different in gold, amethyst or netherite.</p>
+<p>Because some templates are rare, it helps to plan the full set first. Use the preview above to test a bold chestplate design against quieter boots, or match one material across all four pieces for a clean uniform look.</p>
+<ul>
+<li><strong>Match the material:</strong> one colour on every piece looks tidy and is easy to recognise.</li>
+<li><strong>Mix patterns:</strong> a detailed chestplate with simple leggings keeps the set from looking busy.</li>
+<li><strong>Contrast matters:</strong> dark trim on diamond armor and bright trim on netherite armor stand out best.</li>
+</ul>
+</section>
+
+<section>
+<h2>Choosing an <span>armor trim minecraft</span> players will notice</h2>
+<p>A good armor trim minecraft set tells a story about where you have been. Templates from deep places like ancient cities and strongholds feel earned, while brighter materials such as emerald and redstone are easy to spot from far away.</p>
+<p>Think about your base colours too. If your build uses a lot of copper and spruce, a copper trim ties your armor to your home. If you play on a server, giving every member of a team the same trim material makes friends easy to pick out in a crowd.</p>
+<div class="cards">
+<div class="card"><h3>Classic gold</h3><p>Gold trim on diamond armor is bright, warm and easy to read at a distance.</p></div>
+<div class="card"><h3>Dark and quiet</h3><p>Netherite trim on netherite armor is subtle, with the pattern showing only up close.</p></div>
+<div class="card"><h3>Bright gems</h3><p>Emerald, lapis and amethyst give strong colours that suit colourful bases.</p></div>
+<div class="card"><h3>Rare finds</h3><p>Silence and ward templates come from ancient cities, so they carry real bragging rights.</p></div>
+</div>
+</section>
+
+<section>
+<h2>More free Minecraft tools</h2>
+<p>Planning a bigger project? Try our other free tools:</p>
+<ul>
+<li><a href="index.html">Minecraft Circle Generator</a> — flat circles and ovals for towers, fountains and arenas.</li>
+<li><a href="minecraft-sphere-generator.html">Minecraft Sphere Generator</a> — round spheres, layer by layer.</li>
+<li><a href="minecraft-dome-generator.html">Minecraft Dome Generator</a> — half-spheres for roofs and observatories.</li>
+<li><a href="minecraft-pixel-art-generator.html">Minecraft Pixel Art Generator</a> — turn pictures into block art.</li>
+<li><a href="minecraft-potion-chart.html">Minecraft Potion Chart</a> — every potion recipe in one place.</li>
+<li><a href="minecraft-gradient-generator.html">Minecraft Gradient Generator</a> — smooth block colour gradients.</li>
+<li><a href="minecraft-nether-portal-calculator.html">Minecraft Nether Portal Calculator</a> — link portals between worlds.</li>
+</ul>
+</section>
+
+<section class="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>How do I use this Minecraft armor trim generator?</summary><p>Choose an armor piece, a trim pattern and a trim material. The preview updates at once, and the summary below it tells you where that pattern template can be found in the world.</p></details>
+<details><summary>Do armor trims make armor stronger?</summary><p>No. Trims are decoration only. They change how armor looks, but they do not add protection, toughness or any other bonus.</p></details>
+<details><summary>What do I need to apply a trim in game?</summary><p>You need a smithing table, the armor piece, a smithing template for the pattern you want, and one ingot or gem of the material you want the trim made from.</p></details>
+<details><summary>Can I mix different trims on one armor set?</summary><p>Yes. Each piece is trimmed on its own, so a helmet, chestplate, leggings and boots can all use different patterns and materials.</p></details>
+<details><summary>Can I remove or change a trim later?</summary><p>You can apply a new trim over an old one at a smithing table, which replaces the design. The old template and material are not given back.</p></details>
+</section>
+</main>
+<footer>
+<nav>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</nav>
+<p class="small">BlockMCTools is a fan-made tool site. It is not affiliated with Mojang Studios or Microsoft, and it is not an official Minecraft product. Minecraft is a trademark of Mojang Studios.</p>
+</footer>
+<script>
+(function () {
+  var patterns = [
+    { id: 'sentry', name: 'Sentry', where: 'found in chests at pillager outposts' },
+    { id: 'dune', name: 'Dune', where: 'found in chests inside desert pyramids' },
+    { id: 'coast', name: 'Coast', where: 'found in chests on shipwrecks' },
+    { id: 'wild', name: 'Wild', where: 'found in chests inside jungle temples' },
+    { id: 'ward', name: 'Ward', where: 'found in chests in ancient cities deep underground' },
+    { id: 'eye', name: 'Eye', where: 'found in library chests inside strongholds' },
+    { id: 'vex', name: 'Vex', where: 'found in chests inside woodland mansions' },
+    { id: 'tide', name: 'Tide', where: 'dropped by elder guardians in ocean monuments' },
+    { id: 'snout', name: 'Snout', where: 'found in chests in bastion remnants in the Nether' },
+    { id: 'rib', name: 'Rib', where: 'found in chests in Nether fortresses' },
+    { id: 'spire', name: 'Spire', where: 'found in chests in end cities' },
+    { id: 'wayfinder', name: 'Wayfinder', where: 'found by brushing suspicious gravel at trail ruins' },
+    { id: 'shaper', name: 'Shaper', where: 'found by brushing suspicious gravel at trail ruins' },
+    { id: 'silence', name: 'Silence', where: 'found in chests in ancient cities, and it is one of the rarest templates' },
+    { id: 'raiser', name: 'Raiser', where: 'found by brushing suspicious gravel at trail ruins' },
+    { id: 'host', name: 'Host', where: 'found by brushing suspicious gravel at trail ruins' },
+    { id: 'flow', name: 'Flow', where: 'won from ominous vaults in trial chambers' },
+    { id: 'bolt', name: 'Bolt', where: 'won from vaults in trial chambers' }
+  ];
+  var materials = [
+    { id: 'iron', name: 'Iron', color: '#d8d8d8' },
+    { id: 'copper', name: 'Copper', color: '#e07a4a' },
+    { id: 'gold', name: 'Gold', color: '#f5d13d' },
+    { id: 'lapis', name: 'Lapis Lazuli', color: '#2b4fd8' },
+    { id: 'emerald', name: 'Emerald', color: '#2fd65f' },
+    { id: 'diamond', name: 'Diamond', color: '#5fe8dd' },
+    { id: 'netherite', name: 'Netherite', color: '#5a4a4d' },
+    { id: 'redstone', name: 'Redstone', color: '#e02b20' },
+    { id: 'amethyst', name: 'Amethyst', color: '#b07fe8' },
+    { id: 'quartz', name: 'Quartz', color: '#f2ece2' },
+    { id: 'resin', name: 'Resin', color: '#e8871e' }
+  ];
+  var pieceSelect = document.getElementById('pieceSelect');
+  var patternSelect = document.getElementById('patternSelect');
+  var materialSelect = document.getElementById('materialSelect');
+  var summary = document.getElementById('summary');
+  var canvas = document.getElementById('trimCanvas');
+  var ctx = canvas.getContext('2d');
+
+  patterns.forEach(function (p) {
+    var o = document.createElement('option');
+    o.value = p.id; o.textContent = p.name;
+    patternSelect.appendChild(o);
+  });
+  materials.forEach(function (m) {
+    var o = document.createElement('option');
+    o.value = m.id; o.textContent = m.name;
+    materialSelect.appendChild(o);
+  });
+  patternSelect.value = 'sentry';
+  materialSelect.value = 'gold';
+
+  function find(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return list[0];
+  }
+
+  // Original simple silhouettes drawn with rectangles, one per armor piece.
+  function drawPiece(piece) {
+    ctx.fillStyle = '#3d5a66';
+    ctx.strokeStyle = '#22363e';
+    ctx.lineWidth = 4;
+    function rect(x, y, w, h) { ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h); }
+    if (piece === 'helmet') {
+      rect(120, 70, 180, 60); rect(105, 130, 210, 90); rect(105, 220, 45, 80); rect(270, 220, 45, 80);
+      ctx.fillStyle = '#0d140d'; ctx.fillRect(150, 220, 120, 80);
+    } else if (piece === 'chestplate') {
+      rect(150, 60, 120, 40); rect(70, 100, 60, 110); rect(290, 100, 60, 110);
+      rect(130, 100, 160, 230);
+    } else if (piece === 'leggings') {
+      rect(120, 60, 180, 70); rect(120, 130, 75, 220); rect(225, 130, 75, 220);
+    } else {
+      rect(95, 110, 80, 190); rect(245, 110, 80, 190);
+      rect(85, 300, 110, 45); rect(225, 300, 110, 45);
+    }
+  }
+
+  // Each pattern gets its own simple trim motif in the material colour.
+  function drawTrim(index, color) {
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 10;
+    var kind = index % 6;
+    var cx = 210;
+    if (kind === 0) { // centre stripe + belt
+      ctx.fillRect(cx - 6, 70, 12, 270); ctx.fillRect(110, 300, 200, 12);
+    } else if (kind === 1) { // chevron
+      ctx.beginPath(); ctx.moveTo(120, 150); ctx.lineTo(cx, 240); ctx.lineTo(300, 150); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(120, 210); ctx.lineTo(cx, 300); ctx.lineTo(300, 210); ctx.stroke();
+    } else if (kind === 2) { // side stripes
+      ctx.fillRect(125, 80, 12, 260); ctx.fillRect(283, 80, 12, 260); ctx.fillRect(125, 80, 170, 12);
+    } else if (kind === 3) { // diamond badge
+      ctx.beginPath(); ctx.moveTo(cx, 130); ctx.lineTo(265, 205); ctx.lineTo(cx, 280); ctx.lineTo(155, 205); ctx.closePath(); ctx.stroke();
+      ctx.fillRect(cx - 10, 195, 20, 20);
+    } else if (kind === 4) { // dots row
+      for (var i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(130 + i * 40, 180, 13, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillRect(110, 300, 200, 12);
+    } else { // corner brackets
+      ctx.beginPath(); ctx.moveTo(120, 190); ctx.lineTo(120, 110); ctx.lineTo(200, 110); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(300, 190); ctx.lineTo(300, 110); ctx.lineTo(220, 110); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(120, 250); ctx.lineTo(120, 330); ctx.lineTo(200, 330); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(300, 250); ctx.lineTo(300, 330); ctx.lineTo(220, 330); ctx.stroke();
+    }
+  }
+
+  function draw() {
+    var piece = pieceSelect.value;
+    var pattern = find(patterns, patternSelect.value);
+    var material = find(materials, materialSelect.value);
+    ctx.fillStyle = '#0d140d';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    drawPiece(piece);
+    drawTrim(patterns.indexOf(pattern), material.color);
+    var pieceName = piece.charAt(0).toUpperCase() + piece.slice(1);
+    summary.innerHTML = '<strong>' + pieceName + ' with ' + pattern.name + ' trim in ' + material.name + '.</strong> ' +
+      'The ' + pattern.name + ' smithing template is ' + pattern.where + '. ' +
+      'At a smithing table, combine the template, your ' + piece + ' and one ' + material.name.toLowerCase() + ' item to apply this design.';
+  }
+
+  pieceSelect.addEventListener('change', draw);
+  patternSelect.addEventListener('change', draw);
+  materialSelect.addEventListener('change', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Circle Generator - Free Pixel Circle Tool</title>
+<meta name="description" content="Free Minecraft circle generator. Draw circles and ovals from 3 to 128 blocks, choose thin, thick or filled, count your blocks and download the pattern as a PNG.">
+<style>
+:root{--bg:#0a0f0a;--panel:#121a12;--panel2:#182218;--green:#7CFC00;--green2:#39d353;--text:#eef5ee;--muted:#a9bda9;--border:#263826}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--border);background:#0d140d;position:sticky;top:0;z-index:10}
+.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:16px;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800;color:var(--text)}.logo span{color:var(--green)}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}.nav nav a{color:var(--muted);font-weight:600}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}
+.hero{text-align:center;padding:26px 0 8px}
+h1{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.15}
+.hero p{color:var(--muted);max-width:720px;margin:14px auto 0}
+.tool{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;margin:26px 0;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:720px){.controls{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--green)}
+input[type=number]{width:90px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:1rem}
+.row{display:flex;align-items:center;gap:12px}
+button{background:var(--green);color:#061206;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:1rem}
+button:hover{background:var(--green2)}
+button.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.canvas-wrap{text-align:center;margin:22px 0 6px;background:#0d140d;border:1px solid var(--border);border-radius:14px;padding:18px}
+canvas{max-width:100%;height:auto;image-rendering:pixelated}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:720px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--green)}
+.stat span{color:var(--muted);font-size:.9rem}
+.layer-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+section{margin:42px 0}
+h2{font-size:1.55rem;margin-bottom:12px;color:var(--text)}
+h2 span{color:var(--green)}
+p,li{color:var(--muted)}ul,ol{padding-left:22px;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px}
+.card h3{margin-bottom:8px;color:var(--green)}
+.faq details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:10px}
+footer{border-top:1px solid var(--border);background:#0d140d;padding:28px 20px;text-align:center;color:var(--muted)}
+footer nav{display:flex;justify-content:center;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.small{font-size:.88rem;max-width:760px;margin:auto}
+
+.toggle{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.toggle button{background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
+.toggle button.active{background:var(--green);color:#061206;border-color:var(--green)}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:1rem}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;text-align:center;border-bottom:1px solid var(--border)}
+th{background:var(--panel2);color:var(--green)}
+td{color:var(--muted)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{color:var(--text)}
+tbody tr.selected td{background:#1d2b1d;color:var(--text);font-weight:700}
+.table-wrap{overflow-x:auto}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I use this Minecraft circle generator?", "acceptedAnswer": {"@type": "Answer", "text": "Set the width and height with the sliders, choose thin, thick or filled, then copy the green squares into your world. Download the PNG if you want the pattern open while you build."}}, {"@type": "Question", "name": "What is the best size for a Minecraft circle?", "acceptedAnswer": {"@type": "Answer", "text": "Odd diameters like 9, 15 or 21 blocks are easiest because they have one clear centre block. Small circles suit fountains and towers, while 25 blocks and up look smoother for arenas and round bases."}}, {"@type": "Question", "name": "Can I make an oval instead of a circle?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Set the width and height to different numbers and the tool draws an oval. A wider shape works well for race tracks, gardens and oval roofs."}}, {"@type": "Question", "name": "How many blocks do I need for a circle?", "acceptedAnswer": {"@type": "Answer", "text": "The tool counts the blocks for your exact size and style, and also shows how many stacks of 64 that is, so you can gather materials before you start."}}, {"@type": "Question", "name": "Is this circle generator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is completely free, runs in your browser, and every pattern can be downloaded as a PNG at no cost."}}]}
+</script>
+<link rel="canonical" href="https://blockmctools.com/">
+<meta property="og:title" content="Minecraft Circle Generator - Free Pixel Circle Tool">
+<meta property="og:description" content="Free Minecraft circle generator. Draw circles and ovals from 3 to 128 blocks, choose thin, thick or filled, count your blocks and download the pattern as a PNG.">
+<meta property="og:url" content="https://blockmctools.com/">
+<meta property="og:image" content="https://blockmctools.com/img/logo.png">
+<link rel="icon" href="img/logo.png">
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="index.html"><img src="img/logo.png" alt="BlockMCTools logo" style="height:40px;vertical-align:middle"> Block<span>MCTools</span></a>
+<nav>
+<a href="index.html">Circle Generator</a>
+<a href="minecraft-sphere-generator.html">Sphere Generator</a>
+<a href="minecraft-dome-generator.html">Dome Generator</a>
+<a href="minecraft-pixel-art-generator.html">Pixel Art</a>
+<a href="minecraft-potion-chart.html">Potion Chart</a>
+</nav>
+</div>
+</header>
+<main>
+
+<div class="hero">
+<h1>Minecraft Circle Generator</h1>
+<p>This Minecraft Circle Generator draws a perfect round pattern for any size from 3 to 128 blocks. Pick a width and height, choose a thin, thick or filled style, and copy the grid block by block into your world.</p>
+</div>
+
+<div class="tool" id="tool">
+<div class="controls">
+<div>
+<label for="widthRange">Width (blocks)</label>
+<div class="row"><input type="range" id="widthRange" min="3" max="128" value="21"><input type="number" id="widthNumber" min="3" max="128" value="21"></div>
+</div>
+<div>
+<label for="heightRange">Height (blocks)</label>
+<div class="row"><input type="range" id="heightRange" min="3" max="128" value="21"><input type="number" id="heightNumber" min="3" max="128" value="21"></div>
+</div>
+</div>
+<div style="margin-top:18px">
+<label>Style</label>
+<div class="toggle" id="styleToggle">
+<button type="button" data-style="thin" class="active">Thin outline</button>
+<button type="button" data-style="thick">Thick outline</button>
+<button type="button" data-style="filled">Filled</button>
+</div>
+</div>
+<div class="canvas-wrap"><canvas id="circleCanvas" width="640" height="640" aria-label="Circle grid pattern"></canvas></div>
+<div class="layer-nav"><strong id="sizeLabel">21 x 21</strong><button id="downloadBtn" type="button">Download PNG</button></div>
+<div class="stats">
+<div class="stat"><b id="blockCount">0</b><span>Blocks needed</span></div>
+<div class="stat"><b id="stacksNeeded">0</b><span>Stacks needed (64 per stack)</span></div>
+<div class="stat"><b id="styleLabel">Thin</b><span>Current style</span></div>
+</div>
+</div>
+
+<section>
+<h2>How to use this <span>circle generator minecraft</span> tool</h2>
+<ol>
+<li>Set the width and height. Keep them equal for a round circle, or change one for an oval.</li>
+<li>Choose thin for a one-block outline, thick for a two-block wall, or filled for a solid floor.</li>
+<li>Mark the centre block in your world first. The white outline on the grid shows where the centre sits.</li>
+<li>Copy the green squares row by row, counting out from the centre so the shape stays even.</li>
+<li>Download the PNG to keep the pattern on your phone or a second screen while you build.</li>
+</ol>
+<p>The block counter updates as you change the size, so you know exactly how much stone, wood or concrete to gather before placing the first block.</p>
+</section>
+
+<section>
+<h2>How to make a circle in minecraft</h2>
+<p>Learning how to make a circle in minecraft is tricky because every block is square. A minecraft circle is really a pattern of short straight runs: the sides step in by one block at a time as the curve bends. Guessing those steps by eye usually gives a lopsided shape, which is why builders plan minecraft circles on a grid first.</p>
+<p>Start with an odd diameter such as 15 or 21. Odd sizes have a single centre block, so you can count the same distance left, right, up and down. Lay the outline first, check it from above, and only then build the walls up. For towers, repeat the same outline on every floor and the walls will line up perfectly.</p>
+<ul>
+<li><strong>Odd sizes are easier:</strong> one centre block keeps the pattern symmetrical.</li>
+<li><strong>Build flat first:</strong> finish the ground outline before stacking walls.</li>
+<li><strong>Check from above:</strong> fly up or build a small pillar to spot uneven sides early.</li>
+</ul>
+</section>
+
+<section>
+<h2>A <span>pixel circle generator minecraft</span> builders can copy</h2>
+<p>This pixel circle generator minecraft tool works the same way pixel artists draw circles: each square on the grid is one block in the game. Because it is a true pixel circle generator, the pattern you see is exactly the pattern you place, with no smoothing or guesswork. Many players search for a minecraft pixel circle generator when a tower or fountain keeps coming out uneven, and a grid like this is the fix.</p>
+<p>Use the thin outline for walls and rings, the thick outline for strong tower walls or paths, and the filled style for floors, platforms and pixel art bases.</p>
+</section>
+
+<section>
+<h2><span>Minecraft oval generator</span> for ovals and ellipses</h2>
+<p>Not every build needs to be perfectly round. With this minecraft oval generator, set the width and height to different numbers and the same circle minecraft generator maths stretches the shape into an oval. Ovals are great for race tracks, gardens, ponds, airship decks and long roofs where a round circle would waste space.</p>
+<p>Try 31 wide by 19 tall for a garden, or 45 by 25 for a small arena. The block count and PNG download work exactly the same as for a round shape.</p>
+</section>
+
+<section>
+<h2>Minecraft circle size chart</h2>
+<p>Quick reference for common round sizes. The thin column is a one-block outline and the filled column is a solid disc. For every odd size from 3 to 51, see our full <a href="minecraft-circle-chart.html">Minecraft Circle Chart</a>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Diameter</th><th>Thin outline blocks</th><th>Filled blocks</th></tr></thead>
+<tbody>
+<tr><td>5 x 5</td><td>12</td><td>21</td></tr>
+<tr><td>7 x 7</td><td>16</td><td>37</td></tr>
+<tr><td>9 x 9</td><td>32</td><td>69</td></tr>
+<tr><td>11 x 11</td><td>28</td><td>97</td></tr>
+<tr><td>13 x 13</td><td>40</td><td>137</td></tr>
+<tr><td>15 x 15</td><td>40</td><td>177</td></tr>
+<tr><td>17 x 17</td><td>48</td><td>225</td></tr>
+<tr><td>19 x 19</td><td>68</td><td>293</td></tr>
+<tr><td>21 x 21</td><td>56</td><td>349</td></tr>
+<tr><td>25 x 25</td><td>68</td><td>489</td></tr>
+<tr><td>29 x 29</td><td>88</td><td>665</td></tr>
+<tr><td>33 x 33</td><td>112</td><td>861</td></tr>
+<tr><td>37 x 37</td><td>112</td><td>1085</td></tr>
+<tr><td>41 x 41</td><td>112</td><td>1313</td></tr>
+<tr><td>45 x 45</td><td>140</td><td>1597</td></tr>
+<tr><td>51 x 51</td><td>168</td><td>2053</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section>
+<h2>Build ideas for round shapes</h2>
+<div class="cards">
+<div class="card"><h3>Round towers</h3><p>Stack the same outline on every floor for a wizard tower or castle turret. A diameter of 11 to 15 blocks gives room for stairs inside.</p></div>
+<div class="card"><h3>Fountains and ponds</h3><p>A thin outline in stone bricks with water inside makes a clean village fountain. Try 9 or 11 blocks across.</p></div>
+<div class="card"><h3>Arenas and farms</h3><p>Large filled circles make flat floors for mob arenas, crop farms and spawn platforms. Sizes of 33 blocks and up look smooth.</p></div>
+<div class="card"><h3>Roofs and domes</h3><p>Use a circle as the base ring, then shrink it layer by layer, or jump to our dome tool for a ready-made half-sphere.</p></div>
+</div>
+</section>
+
+<section>
+<h2>More free Minecraft tools</h2>
+<p>Planning a bigger project? Try our other free tools:</p>
+<ul>
+<li><a href="minecraft-sphere-generator.html">Minecraft Sphere Generator</a> — full spheres, layer by layer.</li>
+<li><a href="minecraft-dome-generator.html">Minecraft Dome Generator</a> — half-spheres for roofs and observatories.</li>
+<li><a href="minecraft-circle-chart.html">Minecraft Circle Chart</a> — every circle size from 3 to 51 in one table.</li>
+<li><a href="minecraft-pixel-art-generator.html">Minecraft Pixel Art Generator</a> — turn pictures into block art.</li>
+<li><a href="minecraft-potion-chart.html">Minecraft Potion Chart</a> — every potion recipe in one place.</li>
+</ul>
+</section>
+
+<section class="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>How do I use this Minecraft circle generator?</summary><p>Set the width and height with the sliders, choose thin, thick or filled, then copy the green squares into your world. Download the PNG if you want the pattern open while you build.</p></details>
+<details><summary>What is the best size for a Minecraft circle?</summary><p>Odd diameters like 9, 15 or 21 blocks are easiest because they have one clear centre block. Small circles suit fountains and towers, while 25 blocks and up look smoother for arenas and round bases.</p></details>
+<details><summary>Can I make an oval instead of a circle?</summary><p>Yes. Set the width and height to different numbers and the tool draws an oval. A wider shape works well for race tracks, gardens and oval roofs.</p></details>
+<details><summary>How many blocks do I need for a circle?</summary><p>The tool counts the blocks for your exact size and style, and also shows how many stacks of 64 that is, so you can gather materials before you start.</p></details>
+<details><summary>Is this circle generator free?</summary><p>Yes. It is completely free, runs in your browser, and every pattern can be downloaded as a PNG at no cost.</p></details>
+</section>
+</main>
+<footer>
+<nav>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</nav>
+<p class="small">BlockMCTools is a fan-made tool site. It is not affiliated with Mojang Studios or Microsoft, and it is not an official Minecraft product. Minecraft is a trademark of Mojang Studios.</p>
+</footer>
+<script>
+
+(function () {
+  var widthRange=document.getElementById('widthRange'), widthNumber=document.getElementById('widthNumber');
+  var heightRange=document.getElementById('heightRange'), heightNumber=document.getElementById('heightNumber');
+  var canvas=document.getElementById('circleCanvas'), ctx=canvas.getContext('2d');
+  var style='thin';
+  function clamp(v){v=Math.round(Number(v)||21);return Math.max(3,Math.min(128,v));}
+  function filledCells(w,h){
+    var cells={},cx=(w-1)/2,cy=(h-1)/2,x,y;
+    for(y=0;y<h;y++)for(x=0;x<w;x++){
+      var dx=(x-cx)/(w/2),dy=(y-cy)/(h/2);
+      if(dx*dx+dy*dy<=1)cells[x+','+y]=true;
+    }
+    return cells;
+  }
+  function shapeCells(w,h,styleName){
+    var outer=filledCells(w,h);
+    if(styleName==='filled')return outer;
+    var inset=styleName==='thick'?2:1;
+    if(w-2*inset<=0||h-2*inset<=0)return outer;
+    var inner=filledCells(w-2*inset,h-2*inset),key,parts;
+    for(key in inner){parts=key.split(',');delete outer[(+parts[0]+inset)+','+(+parts[1]+inset)];}
+    return outer;
+  }
+  function draw(){
+    var w=clamp(widthRange.value),h=clamp(heightRange.value);
+    var cells=shapeCells(w,h,style),count=Object.keys(cells).length;
+    document.getElementById('sizeLabel').textContent=w+' x '+h;
+    document.getElementById('blockCount').textContent=count.toLocaleString('en-US');
+    document.getElementById('stacksNeeded').textContent=Math.ceil(count/64).toLocaleString('en-US');
+    document.getElementById('styleLabel').textContent=style.charAt(0).toUpperCase()+style.slice(1);
+    var size=canvas.width,cell=size/Math.max(w,h);
+    var ox=(size-cell*w)/2,oy=(size-cell*h)/2,i,key,parts;
+    ctx.fillStyle='#0d140d';ctx.fillRect(0,0,size,size);
+    ctx.strokeStyle='#223322';ctx.lineWidth=1;
+    for(i=0;i<=w;i++){ctx.beginPath();ctx.moveTo(ox+i*cell,oy);ctx.lineTo(ox+i*cell,oy+h*cell);ctx.stroke();}
+    for(i=0;i<=h;i++){ctx.beginPath();ctx.moveTo(ox,oy+i*cell);ctx.lineTo(ox+w*cell,oy+i*cell);ctx.stroke();}
+    ctx.fillStyle='#7CFC00';
+    for(key in cells){parts=key.split(',');ctx.fillRect(ox+parts[0]*cell+1,oy+parts[1]*cell+1,Math.max(1,cell-2),Math.max(1,cell-2));}
+    ctx.strokeStyle='#ffffff';ctx.lineWidth=2;
+    ctx.strokeRect(ox+((w-1)/2)*cell+1,oy+((h-1)/2)*cell+1,Math.max(2,cell-2),Math.max(2,cell-2));
+  }
+  function bind(range,number){
+    range.addEventListener('input',function(){number.value=range.value;draw();});
+    number.addEventListener('input',function(){range.value=clamp(number.value);draw();});
+    number.addEventListener('change',function(){number.value=clamp(number.value);range.value=number.value;draw();});
+  }
+  bind(widthRange,widthNumber);bind(heightRange,heightNumber);
+  var buttons=document.querySelectorAll('#styleToggle button');
+  buttons.forEach(function(btn){btn.addEventListener('click',function(){
+    style=btn.getAttribute('data-style');
+    buttons.forEach(function(b){b.classList.toggle('active',b===btn);});
+    draw();
+  });});
+  document.getElementById('downloadBtn').addEventListener('click',function(){
+    var link=document.createElement('a');
+    link.download='minecraft-circle-'+clamp(widthRange.value)+'x'+clamp(heightRange.value)+'-'+style+'.png';
+    link.href=canvas.toDataURL('image/png');link.click();
+  });
+  draw();
+})();
+
+</script>
+</body>
+</html>

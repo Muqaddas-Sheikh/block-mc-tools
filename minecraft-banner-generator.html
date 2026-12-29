@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Banner Generator - Design Banner Patterns</title>
+<meta name="description" content="Free Minecraft banner generator. Pick a base colour, layer stripes, crosses, borders and more in any dye colour, see the preview and follow the recipe summary.">
+<style>
+:root{--bg:#0a0f0a;--panel:#121a12;--panel2:#182218;--green:#7CFC00;--green2:#39d353;--text:#eef5ee;--muted:#a9bda9;--border:#263826}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--border);background:#0d140d;position:sticky;top:0;z-index:10}
+.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:16px;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800;color:var(--text)}.logo span{color:var(--green)}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}.nav nav a{color:var(--muted);font-weight:600}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}
+.hero{text-align:center;padding:26px 0 8px}
+h1{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.15}
+.hero p{color:var(--muted);max-width:720px;margin:14px auto 0}
+.tool{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;margin:26px 0;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:720px){.controls{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--green)}
+input[type=number],select,input[type=file]{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:1rem;max-width:100%}
+select{width:100%}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{background:var(--green);color:#061206;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:1rem}
+button:hover{background:var(--green2)}
+button.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+button.small-btn{padding:6px 12px;font-size:.9rem}
+.canvas-wrap{text-align:center;margin:22px 0 6px;background:#0d140d;border:1px solid var(--border);border-radius:14px;padding:18px}
+canvas{max-width:100%;height:auto;image-rendering:pixelated}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:720px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--green)}
+.stat span{color:var(--muted);font-size:.9rem}
+.layer-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+section{margin:42px 0}
+h2{font-size:1.55rem;margin-bottom:12px;color:var(--text)}
+h2 span{color:var(--green)}
+p,li{color:var(--muted)}ul,ol{padding-left:22px;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px}
+.card h3{margin-bottom:8px;color:var(--green)}
+.faq details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:10px}
+footer{border-top:1px solid var(--border);background:#0d140d;padding:28px 20px;text-align:center;color:var(--muted)}
+footer nav{display:flex;justify-content:center;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.small{font-size:.88rem;max-width:760px;margin:auto}
+.block-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:16px;list-style:none;padding:0}
+.block-list li{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.swatch{width:22px;height:22px;border-radius:5px;border:1px solid var(--border);flex:0 0 auto;display:inline-block}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.swatches button{width:36px;height:36px;padding:0;border:2px solid var(--border);border-radius:8px}
+.swatches button.selected{border-color:var(--green);outline:2px solid var(--green)}
+.layer-list{list-style:none;padding:0;margin-top:14px}
+.layer-list li{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.recipe{background:#0d140d;border:1px solid var(--border);border-radius:12px;padding:16px;white-space:pre-wrap;color:var(--muted);margin-top:14px}
+.note{margin-top:14px}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I use this Minecraft banner generator?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a base colour, choose a pattern and a dye colour, then press Add layer. Repeat to stack patterns, remove any layer from the list, and follow the recipe summary in your world."}}, {"@type": "Question", "name": "What minecraft banner patterns can I layer?", "acceptedAnswer": {"@type": "Answer", "text": "This tool includes stripes, a cross, diagonals, a border, a circle, a diamond, a triangle and half-and-half designs. Layering two or three simple patterns usually looks cleaner than using all of them."}}, {"@type": "Question", "name": "How many layers can a minecraft banner have?", "acceptedAnswer": {"@type": "Answer", "text": "In survival you can keep adding pattern layers at a loom, but each layer costs dye and the design gets busy fast. Most good-looking banners use two to five layers."}}, {"@type": "Question", "name": "Is this minecraft banner maker free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. This minecraft banner maker is free and runs in your browser. You can download your finished banner design as a PNG to keep or share."}}, {"@type": "Question", "name": "How do I make the banner in game?", "acceptedAnswer": {"@type": "Answer", "text": "Craft a plain banner in your base colour, then use a loom to add each pattern layer in the same order as the recipe summary, using one dye of the listed colour per layer."}}]}
+</script>
+<link rel="canonical" href="https://blockmctools.com/minecraft-banner-generator.html">
+<meta property="og:title" content="Minecraft Banner Generator - Design Banner Patterns">
+<meta property="og:description" content="Free Minecraft banner generator. Pick a base colour, layer stripes, crosses, borders and more in any dye colour, see the preview and follow the recipe summary.">
+<meta property="og:url" content="https://blockmctools.com/minecraft-banner-generator.html">
+<meta property="og:image" content="https://blockmctools.com/img/logo.png">
+<link rel="icon" href="img/logo.png">
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="index.html"><img src="img/logo.png" alt="BlockMCTools logo" style="height:40px;vertical-align:middle"> Block<span>MCTools</span></a>
+<nav>
+<a href="index.html">Circle Generator</a>
+<a href="minecraft-sphere-generator.html">Sphere Generator</a>
+<a href="minecraft-dome-generator.html">Dome Generator</a>
+<a href="minecraft-pixel-art-generator.html">Pixel Art</a>
+<a href="minecraft-potion-chart.html">Potion Chart</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="hero">
+<h1>Minecraft Banner Generator</h1>
+<p>This Minecraft Banner Generator lets you design a banner before you spend any dye. Choose a base colour, stack pattern layers in any of the 16 dye colours, and follow the recipe summary at your loom.</p>
+</div>
+<div class="tool" id="tool">
+<div class="controls">
+<div>
+<label>Base colour</label>
+<div class="swatches" id="baseSwatches"></div>
+<p class="note">Base: <strong id="baseName">White</strong></p>
+<label style="margin-top:18px">Pattern layer colour</label>
+<div class="swatches" id="layerSwatches"></div>
+<p class="note">Layer colour: <strong id="layerColorName">Red</strong></p>
+</div>
+<div>
+<label for="patternSelect">Pattern</label>
+<select id="patternSelect"></select>
+<div class="layer-nav" style="justify-content:flex-start">
+<button id="addLayerBtn" type="button">Add layer</button>
+<button class="ghost" id="clearBtn" type="button">Clear layers</button>
+<button id="downloadBtn" type="button">Download PNG</button>
+</div>
+<ul class="layer-list" id="layerList"></ul>
+</div>
+</div>
+<div class="canvas-wrap"><canvas id="bannerCanvas" width="320" height="640" aria-label="Banner preview"></canvas></div>
+<h2 style="margin-top:26px">Recipe summary</h2>
+<div class="recipe" id="recipeText"></div>
+</div>
+<section>
+<h2>Design with this <span>minecraft banner maker</span></h2>
+<ol>
+<li>Choose a base colour from the 16 dye colours.</li>
+<li>Pick a pattern and a layer colour, then press Add layer. New layers draw on top of older ones.</li>
+<li>Remove any layer from the list if the design gets too busy.</li>
+<li>Follow the recipe summary at a loom, adding the layers in the same order.</li>
+</ol>
+<p>Trying combinations here first saves dye in survival, because a banner pattern you dislike still costs the dye you spent on it.</p>
+</section>
+<section>
+<h2>Simple <span>minecraft banner patterns</span> that look good</h2>
+<p>The best minecraft banner patterns are usually simple. A border plus a circle makes a clean emblem, stripes over a half-and-half base look like a flag, and a cross over a plain base reads clearly from far away.</p>
+<ul>
+<li><strong>Two colours are enough:</strong> one dark and one bright colour give strong contrast on castle walls.</li>
+<li><strong>Order matters:</strong> a border added last frames the design; added first, later patterns cover it.</li>
+<li><strong>Match your base:</strong> repeat your banner colours in carpets and beds for a matching theme.</li>
+</ul>
+</section>
+<section>
+<h2>Where to hang your <span>minecraft banner</span></h2>
+<div class="cards">
+<div class="card"><h3>Castle gates</h3><p>Hang matching banners either side of a gate so visitors know whose castle they have reached.</p></div>
+<div class="card"><h3>Team colours</h3><p>Give each team in a minigame arena its own banner design and colour.</p></div>
+<div class="card"><h3>Map markers</h3><p>Named banners placed in the world can mark locations on your maps.</p></div>
+<div class="card"><h3>Shop flags</h3><p>A bright banner above a market stall helps customers find your shop again.</p></div>
+</div>
+</section>
+<section>
+<h2>More free Minecraft tools</h2>
+<p>Planning a bigger project? Try our other free tools:</p>
+<ul>
+<li><a href="index.html">Minecraft Circle Generator</a> — flat circles and ovals for towers, fountains and arenas.</li>
+<li><a href="minecraft-sphere-generator.html">Minecraft Sphere Generator</a> — round spheres layer by layer, with block counts.</li>
+<li><a href="minecraft-dome-generator.html">Minecraft Dome Generator</a> — half-spheres for roofs and observatories.</li>
+<li><a href="minecraft-pixel-art-generator.html">Minecraft Pixel Art Generator</a> — turn a picture into block art with a block list.</li>
+<li><a href="minecraft-map-art-generator.html">Minecraft Map Art Generator</a> — preview a picture as map art before you build it.</li>
+<li><a href="minecraft-potion-chart.html">Minecraft Potion Chart</a> — every potion recipe in one place.</li>
+</ul>
+</section>
+<section class="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>How do I use this Minecraft banner generator?</summary><p>Pick a base colour, choose a pattern and a dye colour, then press Add layer. Repeat to stack patterns, remove any layer from the list, and follow the recipe summary in your world.</p></details>
+<details><summary>What minecraft banner patterns can I layer?</summary><p>This tool includes stripes, a cross, diagonals, a border, a circle, a diamond, a triangle and half-and-half designs. Layering two or three simple patterns usually looks cleaner than using all of them.</p></details>
+<details><summary>How many layers can a minecraft banner have?</summary><p>In survival you can keep adding pattern layers at a loom, but each layer costs dye and the design gets busy fast. Most good-looking banners use two to five layers.</p></details>
+<details><summary>Is this minecraft banner maker free?</summary><p>Yes. This minecraft banner maker is free and runs in your browser. You can download your finished banner design as a PNG to keep or share.</p></details>
+<details><summary>How do I make the banner in game?</summary><p>Craft a plain banner in your base colour, then use a loom to add each pattern layer in the same order as the recipe summary, using one dye of the listed colour per layer.</p></details>
+</section>
+</main>
+<footer>
+<nav>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</nav>
+<p class="small">BlockMCTools is a fan-made tool site. It is not affiliated with Mojang Studios or Microsoft, and it is not an official Minecraft product. Minecraft is a trademark of Mojang Studios.</p>
+</footer>
+<script>
+(function () {
+  var DYES = [
+    {name:'White', hex:'#f9f9f9'}, {name:'Orange', hex:'#f9801d'},
+    {name:'Magenta', hex:'#c74ebd'}, {name:'Light Blue', hex:'#3ab3da'},
+    {name:'Yellow', hex:'#fed83d'}, {name:'Lime', hex:'#80c71f'},
+    {name:'Pink', hex:'#f38baa'}, {name:'Gray', hex:'#474f52'},
+    {name:'Light Gray', hex:'#9d9d97'}, {name:'Cyan', hex:'#169c9c'},
+    {name:'Purple', hex:'#8932b8'}, {name:'Blue', hex:'#3c44aa'},
+    {name:'Brown', hex:'#835432'}, {name:'Green', hex:'#5e7c16'},
+    {name:'Red', hex:'#b02e26'}, {name:'Black', hex:'#1d1d21'}
+  ];
+  var PATTERNS = [
+    {id:'stripe-top', name:'Stripe Top'}, {id:'stripe-bottom', name:'Stripe Bottom'},
+    {id:'stripe-left', name:'Stripe Left'}, {id:'stripe-right', name:'Stripe Right'},
+    {id:'cross', name:'Cross'}, {id:'diagonal', name:'Diagonal Stripe'},
+    {id:'diagonal-up', name:'Diagonal Stripe (rising)'}, {id:'border', name:'Border'},
+    {id:'circle', name:'Circle'}, {id:'diamond', name:'Diamond'},
+    {id:'triangle', name:'Triangle Top'}, {id:'half-top', name:'Half Top'},
+    {id:'half-bottom', name:'Half Bottom'}
+  ];
+  var canvas = document.getElementById('bannerCanvas');
+  var ctx = canvas.getContext('2d');
+  var patternSelect = document.getElementById('patternSelect');
+  var layerListEl = document.getElementById('layerList');
+  var recipeEl = document.getElementById('recipeText');
+  var baseColor = DYES[0];
+  var layerColor = DYES[14];
+  var layers = [
+    { pattern: PATTERNS[8], color: DYES[14] },
+    { pattern: PATTERNS[7], color: DYES[11] }
+  ];
+  PATTERNS.forEach(function (p) {
+    var opt = document.createElement('option');
+    opt.value = p.id; opt.textContent = p.name;
+    patternSelect.appendChild(opt);
+  });
+  function buildSwatches(el, getSelected, onPick) {
+    el.innerHTML = '';
+    DYES.forEach(function (dye) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.title = dye.name;
+      btn.setAttribute('aria-label', dye.name);
+      btn.style.background = dye.hex;
+      if (getSelected() === dye) btn.className = 'selected';
+      btn.addEventListener('click', function () { onPick(dye); });
+      el.appendChild(btn);
+    });
+  }
+  function drawPattern(id, w, h) {
+    var stripe = Math.round(w / 4);
+    switch (id) {
+      case 'stripe-top': ctx.fillRect(0, 0, w, stripe); break;
+      case 'stripe-bottom': ctx.fillRect(0, h - stripe, w, stripe); break;
+      case 'stripe-left': ctx.fillRect(0, 0, stripe, h); break;
+      case 'stripe-right': ctx.fillRect(w - stripe, 0, stripe, h); break;
+      case 'cross':
+        ctx.fillRect(w / 2 - stripe / 2, 0, stripe, h);
+        ctx.fillRect(0, h / 2 - stripe / 2, w, stripe);
+        break;
+      case 'diagonal':
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(stripe * 1.4, 0); ctx.lineTo(w, h - stripe * 1.4);
+        ctx.lineTo(w, h); ctx.lineTo(w - stripe * 1.4, h); ctx.lineTo(0, stripe * 1.4);
+        ctx.closePath(); ctx.fill();
+        break;
+      case 'diagonal-up':
+        ctx.beginPath();
+        ctx.moveTo(0, h); ctx.lineTo(0, h - stripe * 1.4); ctx.lineTo(w - stripe * 1.4, 0);
+        ctx.lineTo(w, 0); ctx.lineTo(w, stripe * 1.4); ctx.lineTo(stripe * 1.4, h);
+        ctx.closePath(); ctx.fill();
+        break;
+      case 'border':
+        ctx.lineWidth = stripe; ctx.strokeStyle = ctx.fillStyle;
+        ctx.strokeRect(stripe / 2, stripe / 2, w - stripe, h - stripe);
+        break;
+      case 'circle':
+        ctx.beginPath(); ctx.arc(w / 2, h / 2, w * 0.32, 0, Math.PI * 2); ctx.fill();
+        break;
+      case 'diamond':
+        ctx.beginPath();
+        ctx.moveTo(w / 2, h * 0.18); ctx.lineTo(w * 0.85, h / 2);
+        ctx.lineTo(w / 2, h * 0.82); ctx.lineTo(w * 0.15, h / 2);
+        ctx.closePath(); ctx.fill();
+        break;
+      case 'triangle':
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w / 2, h * 0.45);
+        ctx.closePath(); ctx.fill();
+        break;
+      case 'half-top': ctx.fillRect(0, 0, w, h / 2); break;
+      case 'half-bottom': ctx.fillRect(0, h / 2, w, h / 2); break;
+    }
+  }
+  function render() {
+    var w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = baseColor.hex;
+    ctx.fillRect(0, 0, w, h);
+    layers.forEach(function (layer) {
+      ctx.fillStyle = layer.color.hex;
+      drawPattern(layer.pattern.id, w, h);
+    });
+    ctx.strokeStyle = '#263826'; ctx.lineWidth = 4;
+    ctx.strokeRect(2, 2, w - 4, h - 4);
+    document.getElementById('baseName').textContent = baseColor.name;
+    document.getElementById('layerColorName').textContent = layerColor.name;
+    buildSwatches(document.getElementById('baseSwatches'), function () { return baseColor; }, function (dye) { baseColor = dye; render(); });
+    buildSwatches(document.getElementById('layerSwatches'), function () { return layerColor; }, function (dye) { layerColor = dye; render(); });
+    if (!layers.length) {
+      layerListEl.innerHTML = '<li>No pattern layers yet — add one above.</li>';
+    } else {
+      layerListEl.innerHTML = layers.map(function (layer, i) {
+        return '<li><span><span class="swatch" style="background:' + layer.color.hex + '"></span> ' + (i + 1) + '. ' + layer.pattern.name + ' — ' + layer.color.name + ' dye</span><button type="button" class="ghost small-btn" data-remove="' + i + '">Remove</button></li>';
+      }).join('');
+      layerListEl.querySelectorAll('[data-remove]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          layers.splice(parseInt(btn.getAttribute('data-remove'), 10), 1);
+          render();
+        });
+      });
+    }
+    var lines = ['Base banner: ' + baseColor.name + ' (6 ' + baseColor.name + ' wool + 1 stick)'];
+    if (!layers.length) {
+      lines.push('No pattern layers. Add a pattern above to start designing.');
+    } else {
+      lines.push('At a loom, add these layers in order:');
+      layers.forEach(function (layer, i) {
+        lines.push((i + 1) + '. ' + layer.pattern.name + ' pattern with 1 ' + layer.color.name + ' dye');
+      });
+      lines.push('Total dye needed: ' + layers.length + (layers.length === 1 ? ' dye across 1 layer.' : ' dyes across ' + layers.length + ' layers.'));
+    }
+    recipeEl.textContent = lines.join('\n');
+  }
+  document.getElementById('addLayerBtn').addEventListener('click', function () {
+    var pattern = PATTERNS.filter(function (p) { return p.id === patternSelect.value; })[0] || PATTERNS[0];
+    layers.push({ pattern: pattern, color: layerColor });
+    render();
+  });
+  document.getElementById('clearBtn').addEventListener('click', function () { layers = []; render(); });
+  document.getElementById('downloadBtn').addEventListener('click', function () {
+    var link = document.createElement('a');
+    link.download = 'minecraft-banner.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

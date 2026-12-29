@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Circle Chart - Sizes 3 to 51 With Block Counts</title>
+<meta name="description" content="Minecraft circle chart with every odd size from 3 to 51 blocks. See thin outline and filled block counts, preview each pattern and download it as a PNG.">
+<style>
+:root{--bg:#0a0f0a;--panel:#121a12;--panel2:#182218;--green:#7CFC00;--green2:#39d353;--text:#eef5ee;--muted:#a9bda9;--border:#263826}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--border);background:#0d140d;position:sticky;top:0;z-index:10}
+.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:16px;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800;color:var(--text)}.logo span{color:var(--green)}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}.nav nav a{color:var(--muted);font-weight:600}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}
+.hero{text-align:center;padding:26px 0 8px}
+h1{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.15}
+.hero p{color:var(--muted);max-width:720px;margin:14px auto 0}
+.tool{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;margin:26px 0;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:720px){.controls{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--green)}
+input[type=number]{width:90px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:1rem}
+.row{display:flex;align-items:center;gap:12px}
+button{background:var(--green);color:#061206;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:1rem}
+button:hover{background:var(--green2)}
+button.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.canvas-wrap{text-align:center;margin:22px 0 6px;background:#0d140d;border:1px solid var(--border);border-radius:14px;padding:18px}
+canvas{max-width:100%;height:auto;image-rendering:pixelated}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:720px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--green)}
+.stat span{color:var(--muted);font-size:.9rem}
+.layer-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+section{margin:42px 0}
+h2{font-size:1.55rem;margin-bottom:12px;color:var(--text)}
+h2 span{color:var(--green)}
+p,li{color:var(--muted)}ul,ol{padding-left:22px;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px}
+.card h3{margin-bottom:8px;color:var(--green)}
+.faq details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:10px}
+footer{border-top:1px solid var(--border);background:#0d140d;padding:28px 20px;text-align:center;color:var(--muted)}
+footer nav{display:flex;justify-content:center;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.small{font-size:.88rem;max-width:760px;margin:auto}
+
+.toggle{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.toggle button{background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
+.toggle button.active{background:var(--green);color:#061206;border-color:var(--green)}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:1rem}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;text-align:center;border-bottom:1px solid var(--border)}
+th{background:var(--panel2);color:var(--green)}
+td{color:var(--muted)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{color:var(--text)}
+tbody tr.selected td{background:#1d2b1d;color:var(--text);font-weight:700}
+.table-wrap{overflow-x:auto}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I use this Minecraft circle chart?", "acceptedAnswer": {"@type": "Answer", "text": "Find your diameter in the table, click the row to preview the pattern, then copy the green squares into your world starting from the centre block."}}, {"@type": "Question", "name": "Why does the chart only show odd sizes?", "acceptedAnswer": {"@type": "Answer", "text": "Odd diameters have one clear centre block, so the pattern is symmetrical and easy to count out from the middle. That makes them the most popular sizes for towers and fountains."}}, {"@type": "Question", "name": "What do the thin and filled columns mean?", "acceptedAnswer": {"@type": "Answer", "text": "Thin is a one-block outline, the ring you build for walls. Filled is a solid disc, the count you need for a floor or platform of the same diameter."}}, {"@type": "Question", "name": "What size circle should I use for a tower?", "acceptedAnswer": {"@type": "Answer", "text": "A diameter of 11 to 15 blocks gives room for stairs and storage inside. For a big castle keep, 21 blocks or more looks smoother and leaves space for rooms."}}, {"@type": "Question", "name": "Can I download a circle pattern from the chart?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Select a size, choose thin or filled, and download the preview as a PNG to keep beside you while you build."}}]}
+</script>
+<link rel="canonical" href="https://blockmctools.com/minecraft-circle-chart.html">
+<meta property="og:title" content="Minecraft Circle Chart - Sizes 3 to 51 With Block Counts">
+<meta property="og:description" content="Minecraft circle chart with every odd size from 3 to 51 blocks. See thin outline and filled block counts, preview each pattern and download it as a PNG.">
+<meta property="og:url" content="https://blockmctools.com/minecraft-circle-chart.html">
+<meta property="og:image" content="https://blockmctools.com/img/logo.png">
+<link rel="icon" href="img/logo.png">
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="index.html"><img src="img/logo.png" alt="BlockMCTools logo" style="height:40px;vertical-align:middle"> Block<span>MCTools</span></a>
+<nav>
+<a href="index.html">Circle Generator</a>
+<a href="minecraft-sphere-generator.html">Sphere Generator</a>
+<a href="minecraft-dome-generator.html">Dome Generator</a>
+<a href="minecraft-pixel-art-generator.html">Pixel Art</a>
+<a href="minecraft-potion-chart.html">Potion Chart</a>
+</nav>
+</div>
+</header>
+<main>
+
+<div class="hero">
+<h1>Minecraft Circle Chart</h1>
+<p>This Minecraft Circle Chart lists every odd circle size from 3 to 51 blocks, with the exact block count for a thin outline and a filled disc. Click any size to preview its pattern and download it as a PNG.</p>
+</div>
+
+<div class="tool" id="tool">
+<div class="controls">
+<div>
+<label for="sizeSelect">Circle size (diameter)</label>
+<select id="sizeSelect">
+<option value="3">3 x 3</option>
+<option value="5">5 x 5</option>
+<option value="7">7 x 7</option>
+<option value="9">9 x 9</option>
+<option value="11">11 x 11</option>
+<option value="13">13 x 13</option>
+<option value="15">15 x 15</option>
+<option value="17">17 x 17</option>
+<option value="19">19 x 19</option>
+<option value="21" selected>21 x 21</option>
+<option value="23">23 x 23</option>
+<option value="25">25 x 25</option>
+<option value="27">27 x 27</option>
+<option value="29">29 x 29</option>
+<option value="31">31 x 31</option>
+<option value="33">33 x 33</option>
+<option value="35">35 x 35</option>
+<option value="37">37 x 37</option>
+<option value="39">39 x 39</option>
+<option value="41">41 x 41</option>
+<option value="43">43 x 43</option>
+<option value="45">45 x 45</option>
+<option value="47">47 x 47</option>
+<option value="49">49 x 49</option>
+<option value="51">51 x 51</option>
+</select>
+</div>
+<div>
+<label>Preview style</label>
+<div class="toggle" id="styleToggle">
+<button type="button" data-style="thin" class="active">Thin outline</button>
+<button type="button" data-style="filled">Filled</button>
+</div>
+</div>
+</div>
+<div class="canvas-wrap"><canvas id="chartCanvas" width="640" height="640" aria-label="Selected circle pattern"></canvas></div>
+<div class="layer-nav"><strong id="sizeLabel">21 x 21</strong><button id="downloadBtn" type="button">Download PNG</button></div>
+<div class="stats">
+<div class="stat"><b id="thinCount">0</b><span>Thin outline blocks</span></div>
+<div class="stat"><b id="filledCount">0</b><span>Filled blocks</span></div>
+<div class="stat"><b id="stacksNeeded">0</b><span>Stacks for preview (64 each)</span></div>
+</div>
+</div>
+
+<section>
+<h2>The full <span>circle chart minecraft</span> builders keep open</h2>
+<p>Click any row in this circle chart minecraft table to load that size into the preview above. The thin column is the one-block ring you need for walls, and the filled column is the solid disc count for floors and platforms.</p>
+<div class="table-wrap"><table id="chartTable">
+<thead><tr><th>Diameter</th><th>Thin outline blocks</th><th>Filled blocks</th><th>Stacks (thin)</th></tr></thead>
+<tbody>
+<tr data-size="3"><td>3 x 3</td><td>8</td><td>9</td><td>1</td></tr>
+<tr data-size="5"><td>5 x 5</td><td>12</td><td>21</td><td>1</td></tr>
+<tr data-size="7"><td>7 x 7</td><td>16</td><td>37</td><td>1</td></tr>
+<tr data-size="9"><td>9 x 9</td><td>32</td><td>69</td><td>1</td></tr>
+<tr data-size="11"><td>11 x 11</td><td>28</td><td>97</td><td>1</td></tr>
+<tr data-size="13"><td>13 x 13</td><td>40</td><td>137</td><td>1</td></tr>
+<tr data-size="15"><td>15 x 15</td><td>40</td><td>177</td><td>1</td></tr>
+<tr data-size="17"><td>17 x 17</td><td>48</td><td>225</td><td>1</td></tr>
+<tr data-size="19"><td>19 x 19</td><td>68</td><td>293</td><td>2</td></tr>
+<tr data-size="21" class="selected"><td>21 x 21</td><td>56</td><td>349</td><td>1</td></tr>
+<tr data-size="23"><td>23 x 23</td><td>72</td><td>421</td><td>2</td></tr>
+<tr data-size="25"><td>25 x 25</td><td>68</td><td>489</td><td>2</td></tr>
+<tr data-size="27"><td>27 x 27</td><td>88</td><td>577</td><td>2</td></tr>
+<tr data-size="29"><td>29 x 29</td><td>88</td><td>665</td><td>2</td></tr>
+<tr data-size="31"><td>31 x 31</td><td>84</td><td>749</td><td>2</td></tr>
+<tr data-size="33"><td>33 x 33</td><td>112</td><td>861</td><td>2</td></tr>
+<tr data-size="35"><td>35 x 35</td><td>112</td><td>973</td><td>2</td></tr>
+<tr data-size="37"><td>37 x 37</td><td>112</td><td>1085</td><td>2</td></tr>
+<tr data-size="39"><td>39 x 39</td><td>116</td><td>1201</td><td>2</td></tr>
+<tr data-size="41"><td>41 x 41</td><td>112</td><td>1313</td><td>2</td></tr>
+<tr data-size="43"><td>43 x 43</td><td>144</td><td>1457</td><td>3</td></tr>
+<tr data-size="45"><td>45 x 45</td><td>140</td><td>1597</td><td>3</td></tr>
+<tr data-size="47"><td>47 x 47</td><td>144</td><td>1741</td><td>3</td></tr>
+<tr data-size="49"><td>49 x 49</td><td>144</td><td>1885</td><td>3</td></tr>
+<tr data-size="51"><td>51 x 51</td><td>168</td><td>2053</td><td>3</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section>
+<h2>Using a <span>minecraft circle template</span></h2>
+<p>Each preview works as a minecraft circle template: one green square equals one block in the game. Mark the centre block in your world first, the white outline on the grid, then count outwards row by row. Because every size here is odd, the pattern mirrors perfectly on all four sides.</p>
+<p>For a tower, copy the thin outline on the ground, then repeat it on every floor. For a floor or arena, switch the preview to filled and lay the whole disc. If you need a size bigger than 51, or an oval, use our <a href="index.html">Minecraft Circle Generator</a>, which goes up to 128 blocks.</p>
+<ul>
+<li><strong>9 to 15 blocks:</strong> fountains, small towers and village wells.</li>
+<li><strong>17 to 25 blocks:</strong> round houses, keeps and garden features.</li>
+<li><strong>27 to 51 blocks:</strong> arenas, farms, spawn platforms and big round bases.</li>
+</ul>
+</section>
+
+<section>
+<h2>More free Minecraft tools</h2>
+<p>Planning a bigger project? Try our other free tools:</p>
+<ul>
+<li><a href="index.html">Minecraft Circle Generator</a> — any circle or oval from 3 to 128 blocks.</li>
+<li><a href="minecraft-sphere-generator.html">Minecraft Sphere Generator</a> — full spheres, layer by layer.</li>
+<li><a href="minecraft-dome-generator.html">Minecraft Dome Generator</a> — half-spheres for roofs and observatories.</li>
+<li><a href="minecraft-pixel-art-generator.html">Minecraft Pixel Art Generator</a> — turn pictures into block art.</li>
+<li><a href="minecraft-potion-chart.html">Minecraft Potion Chart</a> — every potion recipe in one place.</li>
+</ul>
+</section>
+
+<section class="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>How do I use this Minecraft circle chart?</summary><p>Find your diameter in the table, click the row to preview the pattern, then copy the green squares into your world starting from the centre block.</p></details>
+<details><summary>Why does the chart only show odd sizes?</summary><p>Odd diameters have one clear centre block, so the pattern is symmetrical and easy to count out from the middle. That makes them the most popular sizes for towers and fountains.</p></details>
+<details><summary>What do the thin and filled columns mean?</summary><p>Thin is a one-block outline, the ring you build for walls. Filled is a solid disc, the count you need for a floor or platform of the same diameter.</p></details>
+<details><summary>What size circle should I use for a tower?</summary><p>A diameter of 11 to 15 blocks gives room for stairs and storage inside. For a big castle keep, 21 blocks or more looks smoother and leaves space for rooms.</p></details>
+<details><summary>Can I download a circle pattern from the chart?</summary><p>Yes. Select a size, choose thin or filled, and download the preview as a PNG to keep beside you while you build.</p></details>
+</section>
+</main>
+<footer>
+<nav>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</nav>
+<p class="small">BlockMCTools is a fan-made tool site. It is not affiliated with Mojang Studios or Microsoft, and it is not an official Minecraft product. Minecraft is a trademark of Mojang Studios.</p>
+</footer>
+<script>
+
+(function () {
+  var sizeSelect=document.getElementById('sizeSelect');
+  var canvas=document.getElementById('chartCanvas'),ctx=canvas.getContext('2d');
+  var style='thin';
+  function filledCells(d){
+    var cells={},c=(d-1)/2,x,y;
+    for(y=0;y<d;y++)for(x=0;x<d;x++){
+      var dx=(x-c)/(d/2),dy=(y-c)/(d/2);
+      if(dx*dx+dy*dy<=1)cells[x+','+y]=true;
+    }
+    return cells;
+  }
+  function thinCells(d){
+    var outer=filledCells(d);
+    if(d-2<=0)return outer;
+    var inner=filledCells(d-2),key,parts;
+    for(key in inner){parts=key.split(',');delete outer[(+parts[0]+1)+','+(+parts[1]+1)];}
+    return outer;
+  }
+  function draw(){
+    var d=parseInt(sizeSelect.value,10)||21;
+    var thin=thinCells(d),filled=filledCells(d);
+    var cells=style==='filled'?filled:thin;
+    var count=Object.keys(cells).length;
+    document.getElementById('sizeLabel').textContent=d+' x '+d;
+    document.getElementById('thinCount').textContent=Object.keys(thin).length.toLocaleString('en-US');
+    document.getElementById('filledCount').textContent=Object.keys(filled).length.toLocaleString('en-US');
+    document.getElementById('stacksNeeded').textContent=Math.ceil(count/64).toLocaleString('en-US');
+    var rows=document.querySelectorAll('#chartTable tbody tr');
+    rows.forEach(function(row){row.classList.toggle('selected',parseInt(row.getAttribute('data-size'),10)===d);});
+    var size=canvas.width,cell=size/d,i,key,parts;
+    ctx.fillStyle='#0d140d';ctx.fillRect(0,0,size,size);
+    ctx.strokeStyle='#223322';ctx.lineWidth=1;
+    for(i=0;i<=d;i++){
+      ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,size);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,i*cell);ctx.lineTo(size,i*cell);ctx.stroke();
+    }
+    ctx.fillStyle='#7CFC00';
+    for(key in cells){parts=key.split(',');ctx.fillRect(parts[0]*cell+1,parts[1]*cell+1,Math.max(1,cell-2),Math.max(1,cell-2));}
+    var c=(d-1)/2;
+    ctx.strokeStyle='#ffffff';ctx.lineWidth=2;
+    ctx.strokeRect(c*cell+1,c*cell+1,Math.max(2,cell-2),Math.max(2,cell-2));
+  }
+  sizeSelect.addEventListener('change',draw);
+  var buttons=document.querySelectorAll('#styleToggle button');
+  buttons.forEach(function(btn){btn.addEventListener('click',function(){
+    style=btn.getAttribute('data-style');
+    buttons.forEach(function(b){b.classList.toggle('active',b===btn);});
+    draw();
+  });});
+  document.querySelectorAll('#chartTable tbody tr').forEach(function(row){
+    row.addEventListener('click',function(){sizeSelect.value=row.getAttribute('data-size');draw();});
+  });
+  document.getElementById('downloadBtn').addEventListener('click',function(){
+    var link=document.createElement('a');
+    link.download='minecraft-circle-chart-'+sizeSelect.value+'-'+style+'.png';
+    link.href=canvas.toDataURL('image/png');link.click();
+  });
+  draw();
+})();
+
+</script>
+</body>
+</html>

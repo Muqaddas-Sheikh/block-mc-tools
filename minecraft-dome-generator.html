@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Dome Generator - Free Layer by Layer Tool</title>
+<meta name="description" content="Free Minecraft dome generator. Pick a diameter from 3 to 64 blocks, build your dome layer by layer, count the blocks you need and download each layer as a PNG.">
+<style>
+:root{--bg:#0a0f0a;--panel:#121a12;--panel2:#182218;--green:#7CFC00;--green2:#39d353;--text:#eef5ee;--muted:#a9bda9;--border:#263826}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--border);background:#0d140d;position:sticky;top:0;z-index:10}
+.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:16px;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800;color:var(--text)}.logo span{color:var(--green)}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}.nav nav a{color:var(--muted);font-weight:600}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}
+.hero{text-align:center;padding:26px 0 8px}
+h1{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.15}
+.hero p{color:var(--muted);max-width:720px;margin:14px auto 0}
+.tool{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;margin:26px 0;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:720px){.controls{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--green)}
+input[type=number]{width:90px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:1rem}
+.row{display:flex;align-items:center;gap:12px}
+button{background:var(--green);color:#061206;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:1rem}
+button:hover{background:var(--green2)}
+button.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.canvas-wrap{text-align:center;margin:22px 0 6px;background:#0d140d;border:1px solid var(--border);border-radius:14px;padding:18px}
+canvas{max-width:100%;height:auto;image-rendering:pixelated}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:720px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--green)}
+.stat span{color:var(--muted);font-size:.9rem}
+.layer-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+section{margin:42px 0}
+h2{font-size:1.55rem;margin-bottom:12px;color:var(--text)}
+h2 span{color:var(--green)}
+p,li{color:var(--muted)}ul,ol{padding-left:22px;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px}
+.card h3{margin-bottom:8px;color:var(--green)}
+.faq details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:10px}
+footer{border-top:1px solid var(--border);background:#0d140d;padding:28px 20px;text-align:center;color:var(--muted)}
+footer nav{display:flex;justify-content:center;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.small{font-size:.88rem;max-width:760px;margin:auto}
+
+.toggle{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.toggle button{background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
+.toggle button.active{background:var(--green);color:#061206;border-color:var(--green)}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:1rem}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;text-align:center;border-bottom:1px solid var(--border)}
+th{background:var(--panel2);color:var(--green)}
+td{color:var(--muted)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{color:var(--text)}
+tbody tr.selected td{background:#1d2b1d;color:var(--text);font-weight:700}
+.table-wrap{overflow-x:auto}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I use this Minecraft dome generator?", "acceptedAnswer": {"@type": "Answer", "text": "Choose a diameter between 3 and 64 blocks, then build layer 1 first. Layer 1 is the widest ring at the bottom, and each higher layer steps in until the dome closes at the top."}}, {"@type": "Question", "name": "How many blocks do I need for a Minecraft dome?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the diameter. The tool shows the total blocks for the whole dome, the blocks in the current layer, and how many stacks of 64 to gather."}}, {"@type": "Question", "name": "What diameter is best for a dome roof?", "acceptedAnswer": {"@type": "Answer", "text": "For a house roof, 11 to 19 blocks works well. For a base or greenhouse you can walk inside, 21 to 41 blocks gives a smooth curve and plenty of headroom."}}, {"@type": "Question", "name": "Can I make a glass dome with this tool?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Build each layer in glass blocks or panes following the same grid. The pattern is identical whatever material you choose."}}, {"@type": "Question", "name": "Is this dome maker free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The generator is free, works in your browser, and lets you download every layer as a PNG guide."}}]}
+</script>
+<link rel="canonical" href="https://blockmctools.com/minecraft-dome-generator.html">
+<meta property="og:title" content="Minecraft Dome Generator - Free Layer by Layer Tool">
+<meta property="og:description" content="Free Minecraft dome generator. Pick a diameter from 3 to 64 blocks, build your dome layer by layer, count the blocks you need and download each layer as a PNG.">
+<meta property="og:url" content="https://blockmctools.com/minecraft-dome-generator.html">
+<meta property="og:image" content="https://blockmctools.com/img/logo.png">
+<link rel="icon" href="img/logo.png">
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="index.html"><img src="img/logo.png" alt="BlockMCTools logo" style="height:40px;vertical-align:middle"> Block<span>MCTools</span></a>
+<nav>
+<a href="index.html">Circle Generator</a>
+<a href="minecraft-sphere-generator.html">Sphere Generator</a>
+<a href="minecraft-dome-generator.html">Dome Generator</a>
+<a href="minecraft-pixel-art-generator.html">Pixel Art</a>
+<a href="minecraft-potion-chart.html">Potion Chart</a>
+</nav>
+</div>
+</header>
+<main>
+
+<div class="hero">
+<h1>Minecraft Dome Generator</h1>
+<p>This Minecraft Dome Generator plans a smooth half-sphere for roofs, greenhouses and round bases. Pick a diameter, follow each layer from the wide bottom ring to the top, and know your block count before you start.</p>
+</div>
+
+<div class="tool" id="tool">
+<div class="controls">
+<div>
+<label for="diameterRange">Dome diameter (blocks)</label>
+<div class="row"><input type="range" id="diameterRange" min="3" max="64" value="21"><input type="number" id="diameterNumber" min="3" max="64" value="21"></div>
+</div>
+<div>
+<label for="layerRange">Current layer (Y)</label>
+<input type="range" id="layerRange" min="1" max="11" value="1">
+</div>
+</div>
+<div class="canvas-wrap"><canvas id="domeCanvas" width="640" height="640" aria-label="Dome layer grid"></canvas></div>
+<div class="layer-nav">
+<button class="ghost" id="prevLayer" type="button">&larr; Previous layer</button>
+<strong id="layerLabel">Layer 1 of 11</strong>
+<button class="ghost" id="nextLayer" type="button">Next layer &rarr;</button>
+<button id="downloadBtn" type="button">Download layer PNG</button>
+</div>
+<div class="stats">
+<div class="stat"><b id="totalBlocks">0</b><span>Total blocks (full dome)</span></div>
+<div class="stat"><b id="layerBlocks">0</b><span>Blocks in this layer</span></div>
+<div class="stat"><b id="stacksNeeded">0</b><span>Stacks needed (64 per stack)</span></div>
+</div>
+</div>
+
+<section>
+<h2>How to use this <span>dome generator minecraft</span> tool</h2>
+<ol>
+<li>Set the diameter of your dome, from a tiny 3-block cap to a huge 64-block hall.</li>
+<li>Start on layer 1. This is the bottom ring and the widest part of the dome.</li>
+<li>Build the green squares on the grid. Dark squares stay empty, so the inside remains hollow.</li>
+<li>Move up one layer at a time. Each new ring sits directly on top of the last and steps in as the curve rises.</li>
+<li>Download any layer as a PNG if you want the guide on your phone while you build.</li>
+</ol>
+<p>The height of the dome is about half its diameter, so a 21-block dome stands roughly 11 blocks tall.</p>
+</section>
+
+<section>
+<h2>How to make a dome in minecraft</h2>
+<p>Learning how to make a dome in minecraft by eye usually ends with a shape that leans or bulges on one side. A minecraft dome is really a stack of circles: a wide ring at the bottom, then smaller and smaller rings until the top closes. The hard part is knowing exactly when each ring should step in.</p>
+<p>That is the maths this tool does for you. If you searched how to make a dome minecraft players can actually walk inside, the answer is to plan every layer before building. Mark the centre of your base, count out from it on each layer, and keep a scaffold pillar in the middle so you can reach the upper rings safely.</p>
+<ul>
+<li><strong>Odd diameters are easier:</strong> one centre block keeps every ring symmetrical.</li>
+<li><strong>Build the base ring first:</strong> it sets the footprint for the whole dome.</li>
+<li><strong>Use scaffolding:</strong> a temporary centre pillar makes the top layers much safer to place.</li>
+</ul>
+</section>
+
+<section>
+<h2>A <span>minecraft dome maker</span> and minecraft dome creator in one</h2>
+<p>Whether you call it a minecraft dome maker or a minecraft dome creator, the job is the same: turn a diameter into a layer-by-layer plan you can copy. Because every layer is drawn on a grid, you never have to guess where the curve should bend, and the block counter tells you how much glass, stone or concrete to gather first.</p>
+<p>Try a diameter of 15 for a village house roof, 25 for a greenhouse, or 41 for a giant observatory. The same plan works in survival and creative mode.</p>
+</section>
+
+<section>
+<h2>Build ideas for your dome</h2>
+<div class="cards">
+<div class="card"><h3>Glass greenhouses</h3><p>Build the layers in glass and grow crops under cover. A 21-block dome leaves room for rows of wheat and a small pond.</p></div>
+<div class="card"><h3>Observatories</h3><p>Stone brick layers with a slit left open at the top make a classic observatory for a telescope build.</p></div>
+<div class="card"><h3>Round base roofs</h3><p>Cap a circular tower or round base with a dome roof in copper, deepslate or coloured concrete.</p></div>
+<div class="card"><h3>Underwater bases</h3><p>A glass dome on the ocean floor keeps water out and gives you a dry room with a view of the reef.</p></div>
+</div>
+</section>
+
+<section>
+<h2>More free Minecraft tools</h2>
+<p>Planning a bigger project? Try our other free tools:</p>
+<ul>
+<li><a href="index.html">Minecraft Circle Generator</a> — flat circles and ovals for towers, fountains and arenas.</li>
+<li><a href="minecraft-sphere-generator.html">Minecraft Sphere Generator</a> — full spheres, layer by layer.</li>
+<li><a href="minecraft-circle-chart.html">Minecraft Circle Chart</a> — every circle size from 3 to 51 in one table.</li>
+<li><a href="minecraft-pixel-art-generator.html">Minecraft Pixel Art Generator</a> — turn pictures into block art.</li>
+<li><a href="minecraft-potion-chart.html">Minecraft Potion Chart</a> — every potion recipe in one place.</li>
+</ul>
+</section>
+
+<section class="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>How do I use this Minecraft dome generator?</summary><p>Choose a diameter between 3 and 64 blocks, then build layer 1 first. Layer 1 is the widest ring at the bottom, and each higher layer steps in until the dome closes at the top.</p></details>
+<details><summary>How many blocks do I need for a Minecraft dome?</summary><p>It depends on the diameter. The tool shows the total blocks for the whole dome, the blocks in the current layer, and how many stacks of 64 to gather.</p></details>
+<details><summary>What diameter is best for a dome roof?</summary><p>For a house roof, 11 to 19 blocks works well. For a base or greenhouse you can walk inside, 21 to 41 blocks gives a smooth curve and plenty of headroom.</p></details>
+<details><summary>Can I make a glass dome with this tool?</summary><p>Yes. Build each layer in glass blocks or panes following the same grid. The pattern is identical whatever material you choose.</p></details>
+<details><summary>Is this dome maker free?</summary><p>Yes. The generator is free, works in your browser, and lets you download every layer as a PNG guide.</p></details>
+</section>
+</main>
+<footer>
+<nav>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</nav>
+<p class="small">BlockMCTools is a fan-made tool site. It is not affiliated with Mojang Studios or Microsoft, and it is not an official Minecraft product. Minecraft is a trademark of Mojang Studios.</p>
+</footer>
+<script>
+
+(function () {
+  var diameterRange=document.getElementById('diameterRange'),diameterNumber=document.getElementById('diameterNumber');
+  var layerRange=document.getElementById('layerRange'),layerLabel=document.getElementById('layerLabel');
+  var canvas=document.getElementById('domeCanvas'),ctx=canvas.getContext('2d');
+  function clampDiameter(v){v=Math.round(Number(v)||21);return Math.max(3,Math.min(64,v));}
+  function layerCount(diameter){return Math.ceil(diameter/2);}
+  // Dome = top half of a sphere. Layer 1 is the bottom (widest) ring;
+  // its centre sits half a block above the ground plane, and each layer
+  // above is one block higher. A block belongs to the shell when its
+  // centre distance from the sphere centre is within one block of radius.
+  function layerCells(diameter,layerIndex){
+    var radius=diameter/2,centre=(diameter-1)/2,dy=layerIndex+0.5,cells=[],x,z;
+    for(z=0;z<diameter;z++)for(x=0;x<diameter;x++){
+      var dx=x-centre,dz=z-centre;
+      var dist=Math.sqrt(dx*dx+dy*dy+dz*dz);
+      if(dist<=radius&&dist>radius-1)cells.push({x:x,z:z});
+    }
+    return cells;
+  }
+  function totalBlockCount(diameter){
+    var total=0,y;for(y=0;y<layerCount(diameter);y++)total+=layerCells(diameter,y).length;return total;
+  }
+  function draw(){
+    var diameter=clampDiameter(diameterRange.value),layers=layerCount(diameter);
+    var layer=Math.min(Math.max(parseInt(layerRange.value,10)||1,1),layers);
+    layerRange.max=layers;layerRange.value=layer;
+    layerLabel.textContent='Layer '+layer+' of '+layers;
+    var cells=layerCells(diameter,layer-1),total=totalBlockCount(diameter);
+    document.getElementById('totalBlocks').textContent=total.toLocaleString('en-US');
+    document.getElementById('layerBlocks').textContent=cells.length.toLocaleString('en-US');
+    document.getElementById('stacksNeeded').textContent=Math.ceil(total/64).toLocaleString('en-US');
+    var size=canvas.width,cell=size/diameter,i;
+    ctx.fillStyle='#0d140d';ctx.fillRect(0,0,size,size);
+    ctx.strokeStyle='#223322';ctx.lineWidth=1;
+    for(i=0;i<=diameter;i++){
+      ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,size);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,i*cell);ctx.lineTo(size,i*cell);ctx.stroke();
+    }
+    ctx.fillStyle='#7CFC00';
+    cells.forEach(function(c){ctx.fillRect(c.x*cell+1,c.z*cell+1,Math.max(1,cell-2),Math.max(1,cell-2));});
+    var centre=(diameter-1)/2;
+    ctx.strokeStyle='#ffffff';ctx.lineWidth=2;
+    ctx.strokeRect(centre*cell+1,centre*cell+1,Math.max(2,cell-2),Math.max(2,cell-2));
+  }
+  diameterRange.addEventListener('input',function(){diameterNumber.value=diameterRange.value;draw();});
+  diameterNumber.addEventListener('input',function(){diameterRange.value=clampDiameter(diameterNumber.value);draw();});
+  diameterNumber.addEventListener('change',function(){diameterNumber.value=clampDiameter(diameterNumber.value);draw();});
+  layerRange.addEventListener('input',draw);
+  document.getElementById('prevLayer').addEventListener('click',function(){layerRange.value=Math.max(1,parseInt(layerRange.value,10)-1);draw();});
+  document.getElementById('nextLayer').addEventListener('click',function(){layerRange.value=Math.min(parseInt(layerRange.max,10),parseInt(layerRange.value,10)+1);draw();});
+  document.getElementById('downloadBtn').addEventListener('click',function(){
+    var link=document.createElement('a');
+    link.download='minecraft-dome-'+clampDiameter(diameterRange.value)+'-layer-'+layerRange.value+'.png';
+    link.href=canvas.toDataURL('image/png');link.click();
+  });
+  draw();
+})();
+
+</script>
+</body>
+</html>

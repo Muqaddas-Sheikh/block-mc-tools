@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Potion Chart - All Potion Recipes</title>
+<meta name="description" content="Free Minecraft potion chart with every potion recipe in one searchable table: ingredients, base potions, durations and redstone, glowstone, gunpowder and dragon's breath modifiers.">
+<style>
+:root{--bg:#0a0f0a;--panel:#121a12;--panel2:#182218;--green:#7CFC00;--green2:#39d353;--text:#eef5ee;--muted:#a9bda9;--border:#263826}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--border);background:#0d140d;position:sticky;top:0;z-index:10}
+.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:16px;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800;color:var(--text)}.logo span{color:var(--green)}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}.nav nav a{color:var(--muted);font-weight:600}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}
+.hero{text-align:center;padding:26px 0 8px}
+h1{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.15}
+.hero p{color:var(--muted);max-width:720px;margin:14px auto 0}
+.tool{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;margin:26px 0;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:720px){.controls{grid-template-columns:1fr}}
+label{font-weight:700;display:block;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--green)}
+input[type=number]{width:90px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:1rem}
+input[type=text],input[type=search],select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:1rem}
+.row{display:flex;align-items:center;gap:12px}
+button{background:var(--green);color:#061206;border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:1rem}
+button:hover{background:var(--green2)}
+button.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+button.small-btn{padding:6px 10px;font-size:.85rem;border-radius:8px}
+.table-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#0d140d;color:var(--green)}
+td{color:var(--muted)}td:first-child{color:var(--text);font-weight:700}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:800;border:1px solid var(--border);background:var(--panel2);color:var(--muted)}
+.badge.pos{color:var(--green)}.badge.neg{color:#ff7b72}
+.result-count{color:var(--muted);margin-top:12px;font-size:.92rem}
+section{margin:42px 0}
+h2{font-size:1.55rem;margin-bottom:12px;color:var(--text)}
+h2 span{color:var(--green)}
+p,li{color:var(--muted)}ul,ol{padding-left:22px;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px}
+.card h3{margin-bottom:8px;color:var(--green)}
+.faq details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:10px}
+footer{border-top:1px solid var(--border);background:#0d140d;padding:28px 20px;text-align:center;color:var(--muted)}
+footer nav{display:flex;justify-content:center;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.small{font-size:.88rem;max-width:760px;margin:auto}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the base potion for most Minecraft potions?","acceptedAnswer":{"@type":"Answer","text":"The Awkward Potion, made by brewing Nether Wart into a Water Bottle, is the base for almost every useful potion. Weakness is the main exception, because it can be brewed directly from a Water Bottle with a Fermented Spider Eye."}},
+{"@type":"Question","name":"How do I make a potion last longer?","acceptedAnswer":{"@type":"Answer","text":"Brew Redstone Dust into a finished potion to extend its duration, for example from 3 minutes to 8 minutes for many potions. Instant potions like Healing and Harming cannot be extended."}},
+{"@type":"Question","name":"How do I make a potion stronger?","acceptedAnswer":{"@type":"Answer","text":"Brew Glowstone Dust into a potion to raise it to level II where a stronger version exists. The trade-off is a shorter duration, so you cannot combine a longer and a stronger version of the same potion."}},
+{"@type":"Question","name":"How do I make splash and lingering potions?","acceptedAnswer":{"@type":"Answer","text":"Brew Gunpowder into a normal potion to make it a splash potion you can throw. Then brew Dragon's Breath into that splash potion to make a lingering potion that leaves an effect cloud on the ground."}},
+{"@type":"Question","name":"Can you brew a Potion of Luck in survival?","acceptedAnswer":{"@type":"Answer","text":"No. The Potion of Luck exists in the game but has no brewing recipe, so in survival it cannot be brewed. It is only available through creative mode or commands."}}
+]}
+</script>
+<link rel="canonical" href="https://blockmctools.com/minecraft-potion-chart.html">
+<meta property="og:title" content="Minecraft Potion Chart - All Potion Recipes">
+<meta property="og:description" content="Free Minecraft potion chart with every potion recipe in one searchable table: ingredients, base potions, durations and redstone, glowstone, gunpowder and dragon's breath modifiers.">
+<meta property="og:url" content="https://blockmctools.com/minecraft-potion-chart.html">
+<meta property="og:image" content="https://blockmctools.com/img/logo.png">
+<link rel="icon" href="img/logo.png">
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="index.html"><img src="img/logo.png" alt="BlockMCTools logo" style="height:40px;vertical-align:middle"> Block<span>MCTools</span></a>
+<nav>
+<a href="index.html">Circle Generator</a>
+<a href="minecraft-sphere-generator.html">Sphere Generator</a>
+<a href="minecraft-dome-generator.html">Dome Generator</a>
+<a href="minecraft-pixel-art-generator.html">Pixel Art</a>
+<a href="minecraft-potion-chart.html">Potion Chart</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="hero">
+<h1>Minecraft Potion Chart</h1>
+<p>This Minecraft potion chart puts every potion recipe in one searchable table, so you can check the ingredient, base potion, duration and modifiers for any potion without leaving the page.</p>
+</div>
+
+<div class="tool" id="tool">
+<div class="controls">
+<div>
+<label for="searchBox">Search potions or ingredients</label>
+<input type="search" id="searchBox" placeholder="Try: healing, sugar, nether wart...">
+</div>
+<div>
+<label for="typeFilter">Effect type</label>
+<select id="typeFilter">
+<option value="all">All potions</option>
+<option value="positive">Positive effects</option>
+<option value="negative">Negative effects</option>
+<option value="base">Base potions</option>
+</select>
+</div>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Potion</th><th>Type</th><th>Effect</th><th>Main ingredient</th><th>Base potion</th><th>Duration</th><th>Modifiers</th></tr>
+</thead>
+<tbody id="potionBody"></tbody>
+</table>
+</div>
+<p class="result-count" id="resultCount"></p>
+</div>
+
+<section>
+<h2>All <span>minecraft potions</span> at a glance</h2>
+<p>Brewing starts with a brewing stand, blaze powder for fuel, and glass bottles filled with water. Almost every useful potion is built on the Awkward Potion, which you get by brewing Nether Wart into a Water Bottle. From there, one main ingredient decides the effect: sugar for speed, blaze powder for strength, a golden carrot for night vision, and so on.</p>
+<p>The chart above covers the base potions (Awkward, Mundane and Thick), the helpful potions you drink yourself, and the harmful ones you usually throw at enemies as splash potions. Use the search box to jump straight to a potion or an ingredient, or filter by positive and negative effects when you are planning a fight or a trip to the Nether.</p>
+</section>
+
+<section>
+<h2><span>Potion recipes minecraft</span> players use most</h2>
+<div class="cards">
+<div class="card"><h3>Fire Resistance</h3><p>Magma Cream into an Awkward Potion, then Redstone for 8 minutes. The first potion to brew before exploring the Nether, because it makes lava and blaze fireballs harmless.</p></div>
+<div class="card"><h3>Healing &amp; Regeneration</h3><p>A Glistering Melon Slice gives instant Healing, while a Ghast Tear gives Regeneration over time. Splash Healing also damages undead mobs like zombies and skeletons.</p></div>
+<div class="card"><h3>Swiftness &amp; Strength</h3><p>Sugar makes you run faster and Blaze Powder makes your melee hits harder. Add Glowstone for the level II versions when a boss fight matters more than duration.</p></div>
+<div class="card"><h3>Night Vision &amp; Invisibility</h3><p>A Golden Carrot brews Night Vision for caves and ocean monuments. Corrupt it with a Fermented Spider Eye and it becomes Invisibility instead.</p></div>
+</div>
+</section>
+
+<section>
+<h2>How to make potions in minecraft, step by step</h2>
+<ol>
+<li>Craft a brewing stand from a blaze rod and three cobblestone, and place blaze powder in the fuel slot.</li>
+<li>Fill glass bottles with water and put up to three bottles in the bottom slots of the stand.</li>
+<li>Brew Nether Wart into the water bottles to make Awkward Potions, the base for most recipes.</li>
+<li>Add the main ingredient from the chart, such as sugar, a pufferfish or a phantom membrane.</li>
+<li>Finish the potion with a modifier: Redstone to extend it, Glowstone to strengthen it, Gunpowder to make it throwable, or Dragon's Breath to make it linger.</li>
+</ol>
+<p>One brewing step uses one ingredient for all three bottles at once, so always brew in batches of three. That is the fastest way to stock up before a raid, a boss fight or a long mining trip.</p>
+</section>
+
+<section>
+<h2>Reading this <span>minecraft brewing chart</span></h2>
+<p>Each row of the minecraft brewing chart shows the main ingredient, the base potion it goes into, and how long the effect lasts before modifiers. The modifiers column tells you what Redstone (longer), Glowstone (stronger, level II), Gunpowder (splash) and Dragon's Breath (lingering) do to that potion. A dash means that modifier does not apply, for example instant potions cannot be extended with Redstone.</p>
+<ul>
+<li><strong>Fermented Spider Eye</strong> corrupts a potion into its opposite: Healing becomes Harming, Night Vision becomes Invisibility, and Swiftness or Leaping becomes Slowness.</li>
+<li><strong>Mundane and Thick potions</strong> have no effect and no useful recipe. They only appear when the wrong ingredient goes into a Water Bottle.</li>
+<li><strong>Potion of Luck</strong> has no brewing recipe at all, so it cannot be made in survival.</li>
+</ul>
+</section>
+
+<section>
+<h2>More free Minecraft tools</h2>
+<p>Planning a bigger project? Try our other free tools:</p>
+<ul>
+<li><a href="index.html">Minecraft Circle Generator</a> — flat circles and ovals for towers, fountains and arenas.</li>
+<li><a href="minecraft-sphere-generator.html">Minecraft Sphere Generator</a> — layer-by-layer sphere guides with block counts.</li>
+<li><a href="minecraft-dome-generator.html">Minecraft Dome Generator</a> — half-spheres for roofs and observatories.</li>
+<li><a href="minecraft-pixel-art-generator.html">Minecraft Pixel Art Generator</a> — turn pictures into block art.</li>
+<li><a href="minecraft-enchantment-calculator.html">Minecraft Enchantment Calculator</a> — enchantments for every item, with conflicts and XP costs.</li>
+<li><a href="minecraft-color-codes.html">Minecraft Color Codes</a> — every color and formatting code with a live preview.</li>
+</ul>
+</section>
+
+<section class="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>What is the base potion for most Minecraft potions?</summary><p>The Awkward Potion, made by brewing Nether Wart into a Water Bottle, is the base for almost every useful potion. Weakness is the main exception, because it can be brewed directly from a Water Bottle with a Fermented Spider Eye.</p></details>
+<details><summary>How do I make a potion last longer?</summary><p>Brew Redstone Dust into a finished potion to extend its duration, for example from 3 minutes to 8 minutes for many potions. Instant potions like Healing and Harming cannot be extended.</p></details>
+<details><summary>How do I make a potion stronger?</summary><p>Brew Glowstone Dust into a potion to raise it to level II where a stronger version exists. The trade-off is a shorter duration, so you cannot combine a longer and a stronger version of the same potion.</p></details>
+<details><summary>How do I make splash and lingering potions?</summary><p>Brew Gunpowder into a normal potion to make it a splash potion you can throw. Then brew Dragon's Breath into that splash potion to make a lingering potion that leaves an effect cloud on the ground.</p></details>
+<details><summary>Can you brew a Potion of Luck in survival?</summary><p>No. The Potion of Luck exists in the game but has no brewing recipe, so in survival it cannot be brewed. It is only available through creative mode or commands.</p></details>
+</section>
+</main>
+<footer>
+<nav>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</nav>
+<p class="small">BlockMCTools is a fan-made tool site. It is not affiliated with Mojang Studios or Microsoft, and it is not an official Minecraft product. Minecraft is a trademark of Mojang Studios.</p>
+</footer>
+<script>
+(function () {
+  var potions = [
+    {name:'Awkward Potion',type:'base',effect:'No effect. The base for most potions.',ingredient:'Nether Wart',base:'Water Bottle',duration:'—',modifiers:'Add a main ingredient to brew an effect potion.'},
+    {name:'Mundane Potion',type:'base',effect:'No effect and no useful recipe.',ingredient:'Redstone, Glowstone Dust, Magma Cream, Sugar and similar (into water)',base:'Water Bottle',duration:'—',modifiers:'None. Brewed by mistake when the wrong ingredient goes into water.'},
+    {name:'Thick Potion',type:'base',effect:'No effect and no useful recipe.',ingredient:'Glowstone Dust',base:'Water Bottle',duration:'—',modifiers:'None.'},
+    {name:'Potion of Healing',type:'positive',effect:'Instantly restores 2 hearts (level II: 4 hearts). Harms undead mobs.',ingredient:'Glistering Melon Slice',base:'Awkward Potion',duration:'Instant',modifiers:'Glowstone: Healing II. Redstone: no effect. Gunpowder: splash. Dragon\u2019s Breath: lingering.'},
+    {name:'Potion of Regeneration',type:'positive',effect:'Restores health over time.',ingredient:'Ghast Tear',base:'Awkward Potion',duration:'0:45',modifiers:'Redstone: 1:30. Glowstone: Regeneration II for 0:22. Gunpowder: splash. Dragon\u2019s Breath: lingering.'},
+    {name:'Potion of Swiftness',type:'positive',effect:'Run faster (level II is faster still).',ingredient:'Sugar',base:'Awkward Potion',duration:'3:00',modifiers:'Redstone: 8:00. Glowstone: Swiftness II for 1:30. Fermented Spider Eye: becomes Slowness. Gunpowder: splash.'},
+    {name:'Potion of Strength',type:'positive',effect:'Melee attacks deal more damage.',ingredient:'Blaze Powder',base:'Awkward Potion',duration:'3:00',modifiers:'Redstone: 8:00. Glowstone: Strength II for 1:30. Gunpowder: splash. Dragon\u2019s Breath: lingering.'},
+    {name:'Potion of Night Vision',type:'positive',effect:'See clearly in darkness and underwater.',ingredient:'Golden Carrot',base:'Awkward Potion',duration:'3:00',modifiers:'Redstone: 8:00. Glowstone: no level II. Fermented Spider Eye: becomes Invisibility. Gunpowder: splash.'},
+    {name:'Potion of Invisibility',type:'positive',effect:'Turns your body invisible (armor and held items still show).',ingredient:'Fermented Spider Eye',base:'Potion of Night Vision',duration:'3:00',modifiers:'Redstone: 8:00. Gunpowder: splash. Dragon\u2019s Breath: lingering.'},
+    {name:'Potion of Water Breathing',type:'positive',effect:'Breathe underwater without losing air.',ingredient:'Pufferfish',base:'Awkward Potion',duration:'3:00',modifiers:'Redstone: 8:00. Gunpowder: splash. Dragon\u2019s Breath: lingering.'},
+    {name:'Potion of Fire Resistance',type:'positive',effect:'Immune to fire, lava and blaze fireballs.',ingredient:'Magma Cream',base:'Awkward Potion',duration:'3:00',modifiers:'Redstone: 8:00. Gunpowder: splash. Dragon\u2019s Breath: lingering.'},
+    {name:'Potion of Leaping',type:'positive',effect:'Jump higher and take less fall damage.',ingredient:'Rabbit\u2019s Foot',base:'Awkward Potion',duration:'3:00',modifiers:'Redstone: 8:00. Glowstone: Leaping II for 1:30. Fermented Spider Eye: becomes Slowness. Gunpowder: splash.'},
+    {name:'Potion of Slow Falling',type:'positive',effect:'Fall slowly and take no fall damage.',ingredient:'Phantom Membrane',base:'Awkward Potion',duration:'1:30',modifiers:'Redstone: 4:00. Gunpowder: splash. Dragon\u2019s Breath: lingering.'},
+    {name:'Potion of the Turtle Master',type:'positive',effect:'Big damage resistance, but you move and attack much slower.',ingredient:'Turtle Shell',base:'Awkward Potion',duration:'0:20',modifiers:'Redstone: 0:40. Glowstone: level II (stronger resistance and slowness) for 0:20. Gunpowder: splash.'},
+    {name:'Potion of Luck',type:'positive',effect:'Improves loot luck. No brewing recipe, creative and commands only.',ingredient:'None (cannot be brewed)',base:'—',duration:'5:00',modifiers:'None in survival.'},
+    {name:'Potion of Poison',type:'negative',effect:'Deals damage over time, but cannot kill (stops at half a heart).',ingredient:'Spider Eye',base:'Awkward Potion',duration:'0:45',modifiers:'Redstone: 1:30. Glowstone: Poison II for 0:21. Fermented Spider Eye: becomes Harming. Gunpowder: splash.'},
+    {name:'Potion of Harming',type:'negative',effect:'Instant damage: 3 hearts (level II: 6 hearts). Heals undead mobs.',ingredient:'Fermented Spider Eye',base:'Potion of Healing or Potion of Poison',duration:'Instant',modifiers:'Glowstone: Harming II. Redstone: no effect. Gunpowder: splash. Dragon\u2019s Breath: lingering.'},
+    {name:'Potion of Weakness',type:'negative',effect:'Melee attacks deal less damage. Also used to cure zombie villagers.',ingredient:'Fermented Spider Eye',base:'Water Bottle (Awkward also works)',duration:'1:30',modifiers:'Redstone: 4:00. Gunpowder: splash (needed for curing villagers). Dragon\u2019s Breath: lingering.'},
+    {name:'Potion of Slowness',type:'negative',effect:'Move much slower.',ingredient:'Fermented Spider Eye',base:'Potion of Swiftness or Potion of Leaping',duration:'1:30',modifiers:'Redstone: 4:00. Glowstone: Slowness IV for 0:20. Gunpowder: splash. Dragon\u2019s Breath: lingering.'}
+  ];
+
+  var searchBox = document.getElementById('searchBox');
+  var typeFilter = document.getElementById('typeFilter');
+  var body = document.getElementById('potionBody');
+  var resultCount = document.getElementById('resultCount');
+
+  function typeLabel(type) {
+    if (type === 'positive') return 'Positive';
+    if (type === 'negative') return 'Negative';
+    return 'Base';
+  }
+
+  function render() {
+    var query = searchBox.value.trim().toLowerCase();
+    var type = typeFilter.value;
+    var shown = 0;
+    body.innerHTML = '';
+    potions.forEach(function (p) {
+      if (type !== 'all' && p.type !== type) return;
+      var haystack = (p.name + ' ' + p.effect + ' ' + p.ingredient + ' ' + p.base).toLowerCase();
+      if (query && haystack.indexOf(query) === -1) return;
+      shown++;
+      var tr = document.createElement('tr');
+      var cells = [p.name, '', p.effect, p.ingredient, p.base, p.duration, p.modifiers];
+      cells.forEach(function (text, i) {
+        var td = document.createElement('td');
+        if (i === 1) {
+          var badge = document.createElement('span');
+          badge.className = 'badge ' + (p.type === 'positive' ? 'pos' : p.type === 'negative' ? 'neg' : '');
+          badge.textContent = typeLabel(p.type);
+          td.appendChild(badge);
+        } else {
+          td.textContent = text;
+        }
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    if (shown === 0) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      td.colSpan = 7;
+      td.textContent = 'No potions match your search. Try a different name or ingredient.';
+      tr.appendChild(td);
+      body.appendChild(tr);
+    }
+    resultCount.textContent = 'Showing ' + shown + ' of ' + potions.length + ' potions.';
+  }
+
+  searchBox.addEventListener('input', render);
+  typeFilter.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>
